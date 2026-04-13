@@ -772,27 +772,32 @@ const fs = require('fs');
 const path = require('path');
 const configPath = path.join(__dirname, '../config/settings.json');
 
-router.get('/settings/publish-seats', (req, res) => {
+router.get('/settings/publish-seats', async (req, res) => {
     try {
-        if (!fs.existsSync(configPath)) {
-            if (!fs.existsSync(path.dirname(configPath))) fs.mkdirSync(path.dirname(configPath));
-            fs.writeFileSync(configPath, JSON.stringify({ publishedExams: [] }));
-        }
-        const settings = JSON.parse(fs.readFileSync(configPath, 'utf8'));
-        res.json({ success: true, publishedExams: settings.publishedExams || [] });
+        const [rows] = await db.query('SELECT id FROM exams WHERE is_published = 1');
+        const ids = rows.map(r => r.id);
+        res.json({ success: true, publishedExams: ids });
     } catch (err) {
         res.json({ success: true, publishedExams: [] });
     }
 });
 
-router.post('/settings/publish-seats', (req, res) => {
+router.post('/settings/publish-seats', async (req, res) => {
     try {
         const { publishedExams } = req.body;
-        if (!fs.existsSync(path.dirname(configPath))) fs.mkdirSync(path.dirname(configPath));
-        const safeExams = Array.isArray(publishedExams) ? publishedExams.map(Number) : [];
-        fs.writeFileSync(configPath, JSON.stringify({ publishedExams: safeExams }));
+        const ids = Array.isArray(publishedExams) ? publishedExams.map(Number) : [];
+        
+        // Reset all to 0
+        await db.query('UPDATE exams SET is_published = 0');
+        
+        // Set specific IDs to 1
+        if (ids.length > 0) {
+            await db.query('UPDATE exams SET is_published = 1 WHERE id IN (?)', [ids]);
+        }
+        
         res.json({ success: true, message: 'Publish settings updated successfully.' });
     } catch (err) {
+        console.error('Publish save error:', err);
         res.status(500).json({ success: false, message: 'Failed to update settings.' });
     }
 });

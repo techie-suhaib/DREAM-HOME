@@ -8,16 +8,10 @@
 const express = require('express');
 const db = require('../config/db');
 const { requireStudent } = require('../middleware/auth');
-const fs = require('fs');
-const path = require('path');
-const configPath = path.join(__dirname, '../config/settings.json');
-
-function getPublishedExams() {
-    try {
-        if (!fs.existsSync(configPath)) return [];
-        const settings = JSON.parse(fs.readFileSync(configPath, 'utf8'));
-        return settings.publishedExams || [];
-    } catch(e) { return []; }
+// Helper to get only published exam IDs from database
+async function getPublishedExamIds() {
+    const [rows] = await db.query('SELECT id FROM exams WHERE is_published = 1');
+    return rows.map(r => r.id);
 }
 
 const router = express.Router();
@@ -29,7 +23,7 @@ const router = express.Router();
 // ────────────────────────────────────────────
 router.get('/my-seats', requireStudent, async (req, res) => {
     try {
-        const publishedExams = getPublishedExams();
+        const publishedExams = await getPublishedExamIds();
         if (publishedExams.length === 0) {
             return res.json({ success: true, seats: [], message: 'Seat details for exams are currently confidential. Please check back later.' });
         }
@@ -84,7 +78,7 @@ router.get('/lookup', async (req, res) => {
     }
 
     try {
-        const publishedExams = getPublishedExams();
+        const publishedExams = await getPublishedExamIds();
         if (publishedExams.length === 0) {
             return res.status(403).json({ success: false, message: 'Seat details for exams are currently confidential. Please check back later.' });
         }
