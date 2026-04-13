@@ -117,5 +117,49 @@
                 For queries contact the Examination Section &nbsp;|&nbsp; www.priyadarshini.net.in
             </footer>
         </div><!-- /d-main -->    </div>    
+    <style>
+        /* ── Mobile Responsive Fixes for Student Portal ── */
+        @media (max-width: 700px) {
+            /* Stack CGPA grid to single column */
+            #cgpa-cumulative-wrap,
+            #cgpa-semester-wrap {
+                grid-template-columns: 1fr !important;
+            }
+
+            /* Prevent topbar from overflowing */
+            .d-topbar {
+                flex-wrap: wrap !important;
+                gap: 0.5rem !important;
+                padding: 0.6rem 0.75rem !important;
+            }
+
+            /* Scale down college name on mobile */
+            .d-topbar-brand-text h1 {
+                font-size: 0.85rem !important;
+            }
+            .d-topbar-brand-text p {
+                font-size: 0.65rem !important;
+            }
+
+            /* Scale down right-side title */
+            #topbarTitle {
+                font-size: 0.95rem !important;
+            }
+            #topbarSub {
+                font-size: 0.7rem !important;
+            }
+
+            /* Make sticky result card not overflow */
+            .cgpa-container > div:last-child {
+                position: static !important;
+            }
+
+            /* Prevent lookup form from overflowing */
+            #lookupForm {
+                flex-direction: column !important;
+                align-items: stretch !important;
+            }
+        }
+    </style>
     <script src="/js/student.js"></script>
 </body></html>
