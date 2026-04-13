@@ -59,20 +59,26 @@ function clearAlert(containerId) {
 
 // ── Update header links based on login state ──
 function setHeaderState(user) {
-    const loginLink = document.getElementById('loginLink');
-    const logoutLink = document.getElementById('logoutLink');
-    const adminLink = document.getElementById('adminLink');
+    const loginLink    = document.getElementById('loginLink');
+    const logoutLink   = document.getElementById('logoutLink');
+    const dashboardBtn = document.getElementById('dashboardBtn');
     const loginShortcut = document.getElementById('loginShortcut');
 
     if (user) {
         loginLink.classList.add('hidden');
         logoutLink.classList.remove('hidden');
         loginShortcut && loginShortcut.classList.add('hidden');
-        if (user.role === 'admin') adminLink.classList.remove('hidden');
+
+        // Show Dashboard button pointing to correct portal
+        if (dashboardBtn) {
+            dashboardBtn.classList.remove('hidden');
+            dashboardBtn.href = user.role === 'admin' ? '/admin' : '/student';
+            dashboardBtn.innerHTML = `<i class="fa-solid fa-gauge"></i> ${user.role === 'admin' ? 'Admin Panel' : 'My Dashboard'}`;
+        }
     } else {
         loginLink.classList.remove('hidden');
         logoutLink.classList.add('hidden');
-        adminLink.classList.add('hidden');
+        if (dashboardBtn) dashboardBtn.classList.add('hidden');
     }
 }
 

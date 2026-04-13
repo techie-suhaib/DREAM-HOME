@@ -19,22 +19,38 @@
                 </div>
                 <div class="logo-text">
                     <h1>Priyadarshini Engineering College</h1>
-                    <p>Exam Seating Arrangement &nbsp;|&nbsp; Vaniyambadi, Tirupattur District, Tamil Nadu</p>
+                    <p class="logo-subtext">Exam Seating Arrangement &nbsp;|&nbsp; Vaniyambadi, Tirupattur District, Tamil Nadu</p>
                 </div>
             </a>
-            <nav class="header-nav" style="display:flex; align-items:center; gap:1.25rem;">
+            <nav class="header-nav" style="display:flex; align-items:center; gap:1rem; flex-wrap:nowrap;">
                 <a href="/" class="nav-link active">Home</a>
                 <a href="#lookup-section" class="nav-link"
-                    onclick="document.getElementById('rollInput').focus(); return false;">Student Lookup</a>
-                <button id="themeToggle" onclick="toggleTheme()" style="background:rgba(255,255,255,0.1); border:none; width:38px; height:38px; border-radius:50%; color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s;" title="Toggle Dark/Light Mode">
+                    onclick="document.getElementById('rollInput').focus(); return false;">Lookup</a>
+                <button id="themeToggle" onclick="toggleTheme()" style="background:rgba(255,255,255,0.1); border:none; width:36px; height:36px; border-radius:50%; color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0;" title="Toggle Theme">
                     <i class="fa-solid fa-moon"></i>
                 </button>
-                <a href="/admin" id="adminLink" class="nav-link btn-nav hidden">Admin</a>
+                <!-- Dashboard button — only visible when logged in -->
+                <a href="#" id="dashboardBtn" class="nav-link btn-nav hidden" style="background:var(--gold);color:#1a3d6e;font-weight:700;border-radius:20px;padding:0.4rem 1rem;font-size:0.82rem;white-space:nowrap;">
+                    <i class="fa-solid fa-gauge"></i> Dashboard
+                </a>
                 <a href="#" id="loginLink" class="nav-link btn-nav" onclick="openLogin()">Login</a>
                 <a href="#" id="logoutLink" class="nav-link hidden" onclick="logout(); return false;">Logout</a>
             </nav>
         </div>
     </header>
+    <style>
+        /* ── Home Page Mobile Fixes ── */
+        @media (max-width: 600px) {
+            .header-inner { padding: 0 0.75rem; height: auto; min-height: 60px; flex-wrap: nowrap; }
+            .logo-text h1 { font-size: 0.82rem; }
+            .logo-subtext { display: none !important; }
+            .header-nav { gap: 0.5rem !important; }
+            .nav-link { font-size: 0.78rem; }
+            .hero-stats-row { flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
+            .hero-stat { padding: 0 0.5rem; }
+            .hero-badge { font-size: 0.6rem; padding: 0.2rem 0.6rem; }
+        }
+    </style>
     <div class="hero-banner">
         <img src="/images/pec-campus-user.jpg" alt="Priyadarshini Engineering College Campus" class="hero-campus-img"
             onerror="this.style.display='none'" />
