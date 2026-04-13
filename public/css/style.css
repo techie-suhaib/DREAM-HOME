@@ -485,39 +485,6 @@ img {
   backdrop-filter: blur(4px);
 }
 
-.hero-stats-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero-stat {
-  text-align: center;
-  padding: 0 2rem;
-}
-
-.hero-stat span {
-  display: block;
-  font-size: 1.55rem;
-  font-weight: 700;
-  color: #fff;
-  line-height: 1;
-  margin-bottom: 0.18rem;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
-}
-
-.hero-stat small {
-  font-size: 0.68rem;
-  color: rgba(255, 255, 255, 0.72);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.hero-stat-sep {
-  width: 1px;
-  height: 34px;
-  background: rgba(255, 255, 255, 0.25);
-}
 
 /* ── Classes no longer in use — kept hidden ── */
 .hero-circle,
@@ -2059,31 +2026,6 @@ body.dark-mode textarea {
     gap: 0.75rem;
   }
 
-  .hero-stats-row {
-      width: 100%;
-      max-width: 500px;
-      justify-content: space-around;
-  }
-
-  .hero-stat {
-    padding: 0.2rem 0.5rem;
-    flex: 1;
-  }
-
-  .hero-stat span {
-    font-size: 1.15rem;
-  }
-
-  .hero-stat small {
-    font-size: 0.58rem;
-    color: rgba(255, 255, 255, 0.8);
-  }
-
-  .hero-stat-sep {
-      height: 24px;
-      background: rgba(255, 255, 255, 0.15);
-  }
-
   .hero-badge {
     font-size: 0.62rem;
     padding: 0.2rem 0.75rem;
@@ -2120,28 +2062,6 @@ body.dark-mode textarea {
 
   .hero-banner {
       height: 260px;
-  }
-
-  .hero-stats-row {
-    justify-content: center;
-    gap: 0.25rem;
-  }
-
-  .hero-stat span {
-    font-size: 1.05rem;
-  }
-
-  .hero-stat small {
-    font-size: 0.55rem;
-  }
-
-  .hero-stat-sep {
-      display: none;
-  }
-  
-  .hero-stat {
-      flex-basis: 30%;
-      margin-bottom: 0.5rem;
   }
 
   .hero-badge {
