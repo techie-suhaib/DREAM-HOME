@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Exam Seating Arrangement — Find your exam hall and seat number by entering your registration number." />
+    <title>Exam Seating Arrangement — Priyadarshini Engineering College</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="header-logo">
+                <div class="logo-icon-wrap" style="background:#fff;overflow:hidden">
+                    <img src="/images/pec-logo.png" alt="PEC" style="width:100%;height:100%;object-fit:cover;object-position:left center;transform:scale(1.15);"
+                        onerror="this.style.display='none'" />
+                </div>
+                <div class="logo-text">
+                    <h1>Priyadarshini Engineering College</h1>
+                    <p>Exam Seating Arrangement &nbsp;|&nbsp; Vaniyambadi, Tirupattur District, Tamil Nadu</p>
+                </div>
+            </a>
+            <nav class="header-nav" style="display:flex; align-items:center; gap:1.25rem;">
+                <a href="/" class="nav-link active">Home</a>
+                <a href="#lookup-section" class="nav-link"
+                    onclick="document.getElementById('rollInput').focus(); return false;">Student Lookup</a>
+                <button id="themeToggle" onclick="toggleTheme()" style="background:rgba(255,255,255,0.1); border:none; width:38px; height:38px; border-radius:50%; color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s;" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="/admin" id="adminLink" class="nav-link btn-nav hidden">Admin</a>
+                <a href="#" id="loginLink" class="nav-link btn-nav" onclick="openLogin()">Login</a>
+                <a href="#" id="logoutLink" class="nav-link hidden" onclick="logout(); return false;">Logout</a>
+            </nav>
+        </div>
+    </header>
+    <div class="hero-banner">
+        <img src="/images/pec-campus-user.jpg" alt="Priyadarshini Engineering College Campus" class="hero-campus-img"
+            onerror="this.style.display='none'" />
+        <div class="hero-overlay"></div>
+        <div class="hero-bottom-bar">
+            <div class="hero-badge"><i class="fa-solid fa-graduation-cap"></i> Anna University Affiliated &nbsp;·&nbsp; AICTE Approved</div>
+            <div class="hero-stats-row">
+                <div class="hero-stat"><span id="hbStu">—</span><small>Students Enrolled</small></div>
+                <div class="hero-stat-sep"></div>
+                <div class="hero-stat"><span id="hbEx">—</span><small>Exams Scheduled</small></div>
+                <div class="hero-stat-sep"></div>
+                <div class="hero-stat"><span id="hbSeats">—</span><small>Seats Assigned</small></div>
+            </div>
+        </div>
+    </div>
+    <div class="page-wrap" style="min-height: calc(100vh - 68px - 64px); display: flex; flex-direction: column;">
+        <div class="two-col" style="align-items: stretch; flex: 1;">
+            <div style="display: flex; flex-direction: column; height: 100%;">
+                <div class="card welcome-card" style="margin-bottom:1.25rem">
+                    <div class="card-header">
+                        <span class="icon"></span>
+                        <h3>Welcome</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            Welcome to <span class="highlight">Priyadarshini Engineering College</span>,
+                            Vaniyambadi – AICTE approved, Anna University affiliated.
+                            Use this portal to find your exam hall and seat by entering your
+                            registration number below.
+                        </p>
+                        <div class="info-tiles" id="infoTiles">
+                            <div class="info-tile">
+                                <div class="tile-icon"><i class="fa-solid fa-user-graduate"></i></div>
+                                <span class="tile-val" id="tileStu">—</span>
+                                Students Enrolled
+                            </div>
+                            <div class="info-tile">
+                                <div class="tile-icon"><i class="fa-solid fa-file-pen"></i></div>
+                                <span class="tile-val" id="tileEx">—</span>
+                                Exams Scheduled
+                            </div>
+                            <div class="info-tile">
+                                <div class="tile-icon"><i class="fa-solid fa-chair"></i></div>
+                                <span class="tile-val" id="tileSeats">—</span>
+                                Seats Assigned
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="icon">️</span>
+                        <h3>How to Find Your Seat</h3>
+                    </div>
+                    <div class="card-body" style="padding:1.25rem 1.5rem">
+                        <ol style="padding-left:1.25rem;line-height:2;color:var(--text-body);font-size:0.9rem">
+                            <li>Enter your <strong>Register Number</strong> in the search form on the right.</li>
+                            <li>Optionally filter by a specific <strong>Exam</strong>.</li>
+                            <li>Click <strong>"Find My Seat"</strong>.</li>
+                            <li>Your hall, floor, building, and seat number will be displayed.</li>
+                        </ol>
+                        <p style="margin-top:0.85rem;font-size:0.82rem;color:var(--text-muted)">
+                             &nbsp;For any discrepancies, contact the Examination Section.
+                        </p>
+                    </div>
+                </div>
+                <div class="card" style="margin-top:1.25rem; flex: 1; display: flex; flex-direction: column;">
+                    <div class="card-header">
+                        <span class="icon"><i class="fa-solid fa-bullhorn"></i></span>
+                        <h3>COE Notice Board</h3>
+                    </div>
+                    <div id="publicNoticeBoard" style="padding:0.75rem 1.25rem; flex: 1; overflow-y:auto; background: var(--bg-card);">
+                        <div style="display:flex; align-items:center; justify-content:center; padding:1.5rem 0; color:var(--text-muted); font-size:0.85rem;">
+                            <div class="spinner" style="margin-right:0.5rem;"></div> Loading…
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="lookup-section">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        <h3>Find Your Exam Seat</h3>
+                    </div>
+                    <div class="card-body">
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1.25rem">
+                            Enter your register number to view your exam hall and seat details.
+                        </p>
+                        <div id="lookupAlert"></div>
+                        <form id="lookupForm">
+                            <div class="form-group">
+                                <label for="rollInput">Register Number <span
+                                        style="color:var(--danger)">*</span></label>
+                                <input type="text" id="rollInput" placeholder="" style="text-transform:uppercase"
+                                    autocomplete="off" required />
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full" id="lookupBtn">
+                                <i class="fa-solid fa-magnifying-glass"></i> &nbsp;Find My Seat
+                            </button>
+                        </form>
+                        <div id="lookupResult" style="margin-top:1.5rem"></div>
+                    </div>
+                </div>
+                <div id="loginShortcut" class="card" style="margin-top:1rem;text-align:center">
+                    <div class="card-body" style="padding:1.25rem">
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.75rem">
+                            Are you a student or admin?
+                        </p>
+                        <button class="btn btn-outline btn-full" onclick="openLogin()"> &nbsp;Login to Your Account</button>
+                    </div>
+                </div>
+                <div class="card" id="studentQueryBox" style="margin-top:1rem;">
+                    <div class="card-header">
+                        <span class="icon">💬</span>
+                        <h3>Student Query / Feedback</h3>
+                    </div>
+                    <div class="card-body" style="padding:1.25rem 1.5rem;">
+                        <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:1rem;line-height:1.5;">
+                            Have a question, issue, or feedback? Fill in the form below and we'll get back to you.
+                        </p>
+                        <div id="feedbackAlert" style="margin-bottom:0.75rem;"></div>
+                        <form id="feedbackForm" autocomplete="off">
+                            <div class="form-group">
+                                <label for="fbName">Student Name <span style="color:var(--danger)">*</span></label>
+                                <input type="text" id="fbName" placeholder="" required />
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fbDept">Department <span style="color:var(--danger)">*</span></label>
+                                    <input type="text" id="fbDept" placeholder="" required />
+                                </div>
+                                <div class="form-group">
+                                    <label for="fbEmail">Gmail / Email <span style="color:var(--danger)">*</span></label>
+                                    <input type="email" id="fbEmail" placeholder="" required />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="fbPhone">Phone Number <span style="color:var(--danger)">*</span></label>
+                                <input type="tel" id="fbPhone" placeholder="" pattern="[0-9]{10}" maxlength="10" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="fbMessage">Your Query / Issue <span style="color:var(--danger)">*</span></label>
+                                <textarea id="fbMessage" rows="3" placeholder="" style="resize:vertical;" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full" id="feedbackBtn" style="margin-top:0.25rem;">
+                                <i class="fa-solid fa-paper-plane"></i> &nbsp;Submit Query
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="loginModal">
+            <div class="login-box">
+                <div class="login-box-header animate-stagger">
+                    <button onclick="closeLogin()"
+                        style="position:absolute; top:1.25rem; right:1.5rem; background:none; border:none; color:rgba(255,255,255,0.4); font-size:1.6rem; cursor:pointer; line-height:1; z-index:100; transition:color 0.2s;">×</button>
+                    <div class="login-avatar-wrap">
+                        <i class="fa-solid fa-circle-user"></i>
+                    </div>
+                    <h3 style="font-size:0.9rem; font-weight:800; text-transform:uppercase; letter-spacing:3px; opacity:0.8; margin:0; color:var(--gold-light);">PEC Exam Portal</h3>
+                    <h2 style="font-size:1.5rem; font-weight:800; margin:0.8rem 0 0; color:#fff; letter-spacing:-0.4px; line-height:1.2;">Welcome! <br><span style="font-size: 1rem; opacity: 0.8; font-weight: 500;">Enter your login credentials</span></h2>
+                </div>
+                <div class="login-box-body" style="padding: 2.5rem;">
+                    <div id="loginAlert"></div>
+                    <form id="loginForm">
+                        <div class="login-input-group animate-stagger delay-1">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="username" placeholder="Username" autocomplete="username" required />
+                        </div>
+                        <div class="login-input-group animate-stagger delay-2">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="password" placeholder="Password" autocomplete="current-password" required />
+                            <i class="fa-solid fa-eye" id="togglePassword" 
+                                style="left:auto; right:1.25rem; cursor:pointer; pointer-events:auto; font-size:0.9rem; opacity:0.6;"></i>
+                        </div>
+                        
+                        <div class="login-extras animate-stagger delay-3">
+                            <label class="login-checkbox-wrap">
+                                <input type="checkbox" id="rememberMe" />
+                                <span>Remember me</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-login btn-full animate-stagger delay-4" id="loginBtn">LOGIN</button>
+                    </form>
+                    
+                    <div class="animate-stagger delay-5" style="margin-top:2rem; text-align:center; font-size:0.8rem; color:rgba(255,255,255,0.5); line-height:1.6; border-top:1px solid rgba(255,255,255,0.1); padding-top:1.5rem;">
+                        Please ensure you are using your <strong>authorized credentials</strong> to sign in. <br/>
+                        For technical assistance, contact the <strong>COE Office</strong>.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer class="site-footer">
+            © 2026 Priyadarshini Engineering College, Vaniyambadi &nbsp;·&nbsp; All rights reserved &nbsp;·&nbsp;
+            For queries contact the Examination Section &nbsp;|&nbsp; www.priyadarshini.net.in
+        </footer>
+    </div>
+    
+    <script>
+        // 🌓 Theme Management Logic
+        function toggleTheme() {
+            const isDark = document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            updateThemeIcon(isDark);
+        }
+
+        function updateThemeIcon(isDark) {
+            const icon = document.querySelector('#themeToggle i');
+            if (icon) {
+                icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+            }
+        }
+
+        (function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                updateThemeIcon(true);
+            }
+        })();
+    </script>
+    <script src="/js/login.js"></script>
+    <script src="/js/feedback.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en"><head>    <meta charset="UTF-8" />    <meta name="viewport" content="width=device-width, initial-scale=1.0" />    <title>Student Dashboard — Exam Portal</title>    <link rel="stylesheet" href="/css/style.css" />  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head><body>    <div class="dashboard-layout">        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>        <!-- ══════════════ SIDEBAR ══════════════ -->        <aside class="d-sidebar" id="sidebar">            <div class="d-sidebar-brand">                <div class="d-brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>                <div class="d-brand-text">                    <h2>Exam Portal</h2>                    <p>Student Dashboard</p>                </div>            </div>            <nav class="d-nav">                <div class="d-nav-label">Navigation</div>                <button class="d-nav-item active" onclick="showSection('lookup'); closeSidebar();" id="nav-lookup">                    <span class="nav-icon"><i class="fa-solid fa-magnifying-glass"></i></span> Seat Lookup                </button>                <button class="d-nav-item" onclick="showSection('cgpa'); closeSidebar();" id="nav-cgpa">
+                    <span class="nav-icon"><i class="fa-solid fa-calculator"></i></span> CGPA Calculator
+                </button>
+                <div class="d-nav-label">Quick Links</div>                <a href="/" class="d-nav-item" style="text-decoration:none">                    <span class="nav-icon"><i class="fa-solid fa-house"></i></span> Home                </a>            </nav>            <div class="d-sidebar-footer">                <div class="d-user">                    <div class="d-avatar" id="userAvatar">S</div>                    <div>                        <div class="d-user-name" id="userName">Loading…</div>                        <div class="d-user-role">Student</div>                    </div>                </div>                <button class="btn-logout" onclick="logout()"><span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span> &nbsp;Sign Out</button>            </div>        </aside>        <!-- ══════════════ MAIN ══════════════ -->        <div class="d-main">            <!-- Top bar -->            <div class="d-topbar" style="display:flex; justify-content:space-between; align-items:center; padding:0.75rem 1.5rem; background:var(--bg-card); border-bottom:1px solid var(--border); width:100%;">
+                <div style="display:flex; align-items:center; gap:1.25rem;">
+                    <button class="mobile-menu-btn" onclick="toggleSidebar()" style="background:none; border:none; font-size:1.5rem; color:var(--text-dark); cursor:pointer;">☰</button>
+                    <div class="d-topbar-brand" style="display:flex; align-items:center; gap:0.75rem;">
+                        <div style="width:45px; height:45px; border-radius:50%; overflow:hidden; background:var(--bg-white); box-shadow:0 1px 3px rgba(0,0,0,0.1); display:flex; align-items:center; justify-content:center;">
+                            <img src="/images/pec-logo.png" alt="PEC" style="width:85%; height:85%; object-fit:contain;" onerror="this.style.display='none'" />
+                        </div>
+                        <div class="d-topbar-brand-text" style="display:flex; flex-direction:column; line-height:1.2; text-align:left;">
+                            <h1 style="margin:0; font-size:1.15rem; font-weight:700; color:var(--primary-adaptive); letter-spacing:-0.01em;">Priyadarshini Engineering College</h1>
+                            <p style="margin:0; font-size:0.75rem; color:var(--text-muted); font-weight:500;">Vaniyambadi, Tirupattur District</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align:right; display:flex; flex-direction:column; align-items:flex-end;">
+                    <div style="display:flex; align-items:center; gap:0.75rem;">
+                        <button id="themeToggle" onclick="toggleTheme()" style="background:var(--accent-light); border:none; width:38px; height:38px; border-radius:50%; color:var(--navy); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s;">
+                            <i id="themeIcon" class="fa-solid fa-moon"></i>
+                        </button>
+                        <h2 id="topbarTitle" style="font-size:1.25rem; font-weight:600; margin:0; color:var(--text-dark);">Dashboard</h2>
+                    </div>
+                    <p id="topbarSub" style="font-size:0.8rem; color:var(--text-muted); margin:0; margin-top:0.2rem;">Welcome back to your portal</p>
+                </div>
+            </div>            <div class="d-content">                <!-- ═══ Lookup ═══ -->                <div id="section-lookup" class="d-section active">                    <div class="form-panel" style="max-width:600px">                        <div class="form-panel-header">                            <h3><i class="fa-solid fa-magnifying-glass"></i> Lookup Any Seat</h3>                        </div>                        <div class="form-panel-body">                            <div id="lookupAlert"></div>                            <form id="lookupForm" style="display:flex;gap:0.75rem;align-items:flex-end">                                <div class="form-group" style="flex:1;margin:0">                                    <label for="rollLookup">Register Number</label>                                    <input type="text" id="rollLookup" placeholder=""                                        style="text-transform:uppercase" />                                </div>                                <button type="submit" class="btn btn-primary" id="lookupBtn">Search</button>                            </form>                        </div>                    </div>                    <div id="lookupResult"></div>                </div>
+
+                <!-- ═══ CGPA Calculator ═══ -->
+                <div id="section-cgpa" class="d-section">
+                    <!-- Mode Switcher -->
+                    <div style="display: flex; justify-content: center; margin-bottom: 2.5rem;">
+                        <div style="background: var(--bg-card); padding: 0.4rem; border-radius: 999px; border: 1px solid var(--border); display: flex; box-shadow: var(--shadow-sm);">
+                            <button id="mode-btn-cumulative" onclick="switchCgpaMode('cumulative')" style="border: none; padding: 0.6rem 1.5rem; border-radius: 999px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.3s; background: var(--navy); color: white;">
+                                <i class="fa-solid fa-layer-group"></i> Cumulative CGPA
+                            </button>
+                            <button id="mode-btn-semester" onclick="switchCgpaMode('semester')" style="border: none; padding: 0.6rem 1.5rem; border-radius: 999px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.3s; background: transparent; color: var(--text-muted);">
+                                <i class="fa-solid fa-list-check"></i> Semester GPA
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Cumulative CGPA Mode -->
+                    <div id="cgpa-cumulative-wrap" class="cgpa-container" style="max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem; align-items: start;">
+                        <div class="card" style="margin:0">
+                            <div class="card-header" style="justify-content: space-between; background: var(--navy);">
+                                <h3 style="margin:0; display:flex; align-items:center; gap:0.5rem;"><i class="fa-solid fa-graduation-cap"></i> Aggregate Records</h3>
+                                <button class="btn btn-outline" style="padding: 0.35rem 0.8rem; font-size: 0.75rem; border-color: rgba(255,255,255,0.4); color: white;" onclick="addSemesterRow()">+ Add Semester</button>
+                            </div>
+                            <div class="card-body" style="padding: 1.25rem;">
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.25rem;">Enter your overall GPA for each semester to find your weighted CGPA.</p>
+                                <div id="semesterRowsList" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                                    <!-- Rows injected here -->
+                                </div>
+                                <div id="cgpaAlert" style="margin-top: 1rem;"></div>
+                                <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px dashed #e2e8f0; text-align: right;">
+                                    <button class="btn btn-primary" onclick="calculateFinalCGPA()" style="background: var(--navy);"><i class="fa-solid fa-calculator"></i> Calculate CGPA</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="position: sticky; top: 1.5rem;">
+                            <div class="card" style="margin:0; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%); color: white; border:none; box-shadow: 0 10px 25px rgba(26, 61, 110, 0.25);">
+                                <div class="card-body" style="padding: 2rem 1.5rem; text-align: center;">
+                                    <h4 style="color: rgba(255,255,255,0.7); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Your CGPA</h4>
+                                    <div id="cgpaDisplay" style="font-size: 3.5rem; font-weight: 800; line-height: 1; margin: 0.5rem 0; color: var(--gold-light);">0.00</div>
+                                    <div id="cgpaComment" style="font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-bottom: 2rem;">Ready to calculate</div>
+                                    
+                                    <div style="background: rgba(255,255,255,0.05); padding: 1.25rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+                                        <p style="font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-bottom: 0.5rem;">Total Percentage</p>
+                                        <div id="percentDisplay" style="font-size: 1.75rem; font-weight: 700; color: #fff;">0.0%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Single Semester Calculator Mode -->
+                    <div id="cgpa-semester-wrap" class="cgpa-container" style="display: none; max-width: 800px; margin: 0 auto; grid-template-columns: 1fr 340px; gap: 1.5rem; align-items: start;">
+                        <div class="card" style="margin:0">
+                            <div class="card-header" style="justify-content: space-between; background: #0891b2;">
+                                <h3 style="margin:0; display:flex; align-items:center; gap:0.5rem;"><i class="fa-solid fa-file-invoice"></i> Semester Marks</h3>
+                                <button class="btn btn-outline" style="padding: 0.35rem 0.8rem; font-size: 0.75rem; border-color: rgba(255,255,255,0.4); color: white;" onclick="addSubjectRow()">+ Add Subject</button>
+                            </div>
+                            <div class="card-body" style="padding: 1.25rem;">
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.25rem;">Enter your marks (out of 100) for each subject to calculate your semester percentage.</p>
+                                <div id="subjectRowsList" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                                    <!-- Rows injected here -->
+                                </div>
+                                <div id="semesterGpaAlert" style="margin-top: 1rem;"></div>
+                                <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px dashed #e2e8f0; text-align: right;">
+                                    <button class="btn btn-primary" onclick="calculateSemesterGPA()" style="background: #0891b2; border-color: #0891b2;"><i class="fa-solid fa-calculator"></i> Calculate Percentage</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="position: sticky; top: 1.5rem;">
+                            <div class="card" style="margin:0; background: linear-gradient(135deg, #0891b2 0%, #155e75 100%); color: white; border:none; box-shadow: 0 10px 25px rgba(8, 145, 178, 0.25);">
+                                <div class="card-body" style="padding: 2rem 1.5rem; text-align: center;">
+                                    <h4 style="color: rgba(255,255,255,0.7); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Semester Result</h4>
+                                    <div id="semPercentDisplay" style="font-size: 3.5rem; font-weight: 800; line-height: 1; margin: 0.5rem 0; color: #67e8f9;">0.0%</div>
+                                    <div id="semGpaComment" style="font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-bottom: 2rem;">Ready to calculate</div>
+                                    
+                                    <div style="background: rgba(255,255,255,0.05); padding: 1.25rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+                                        <p style="font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-bottom: 0.5rem;">Equivalent GPA</p>
+                                        <div id="semGpaDisplay" style="font-size: 1.75rem; font-weight: 700; color: #fff;">0.00</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /d-content -->
+            <footer class="site-footer">
+                © 2026 Priyadarshini Engineering College, Vaniyambadi &nbsp;·&nbsp; All rights reserved &nbsp;·&nbsp;
+                For queries contact the Examination Section &nbsp;|&nbsp; www.priyadarshini.net.in
+            </footer>
+        </div><!-- /d-main -->    </div>    
+    <script src="/js/student.js"></script>
+</body></html>

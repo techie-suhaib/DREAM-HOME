@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard — Exam Portal</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+        <!-- ══════════════ SIDEBAR ══════════════ -->
+        <aside class="d-sidebar" id="sidebar">
+            <div class="d-sidebar-brand">
+                <div class="d-brand-icon">
+                    <img src="/images/pec-logo.png" alt="PEC" style="width:32px;height:32px;object-fit:contain;border-radius:4px" onerror="this.parentElement.innerHTML='<i class=\'ph ph-graduation-cap\'></i>'" />
+                </div>
+                <div class="d-brand-text">
+                    <h2>PEC Exam Portal</h2>
+                    <p>Priyadarshini Engg. College</p>
+                </div>
+            </div>
+
+            <nav class="d-nav">
+                <div class="d-nav-label">Overview</div>
+                <button class="d-nav-item active" onclick="showSection('dashboard'); closeSidebar();" id="nav-dashboard">
+                    <span class="nav-icon"><i class="ph ph-chart-bar"></i></span> Dashboard
+                </button>
+
+                <div class="d-nav-label" style="margin-top:0.5rem">Manage</div>
+                <button class="d-nav-item" onclick="showSection('students'); closeSidebar();" id="nav-students">
+                    <span class="nav-icon"><i class="ph ph-graduation-cap"></i></span> Students
+                </button>
+                <button class="d-nav-item" onclick="showSection('rooms'); closeSidebar();" id="nav-rooms">
+                    <span class="nav-icon"><i class="ph ph-buildings"></i></span> Rooms
+                </button>
+                <button class="d-nav-item" onclick="showSection('exams'); closeSidebar();" id="nav-exams">
+                    <span class="nav-icon"><i class="ph ph-notepad"></i></span> Exams
+                </button>
+                <button class="d-nav-item" onclick="showSection('assignments'); closeSidebar();" id="nav-assignments">
+                    <span class="nav-icon"><i class="ph ph-armchair"></i></span> Seat Assignments
+                </button>
+                <button class="d-nav-item" onclick="showSection('bulk'); closeSidebar();" id="nav-bulk">
+                    <span class="nav-icon"><i class="ph ph-folder-open"></i></span> Bulk Upload
+                </button>
+                <button class="d-nav-item" onclick="showSection('notices'); closeSidebar();" id="nav-notices">
+                    <span class="nav-icon"><i class="ph ph-megaphone"></i></span> Notice Board
+                </button>
+                <button class="d-nav-item" onclick="showSection('queries'); closeSidebar();" id="nav-queries">
+                    <span class="nav-icon"><i class="ph ph-chat-teardrop-text"></i></span> Student Queries
+                </button>
+
+                <div class="d-nav-label" style="margin-top:0.5rem">Quick Links</div>
+                <a href="/" class="d-nav-item" style="text-decoration:none">
+                    <span class="nav-icon"><i class="ph ph-house"></i></span> View Home Page
+                </a>
+            </nav>
+
+            <div class="d-sidebar-footer">
+                <div class="d-user">
+                    <div class="d-avatar" id="userAvatar">A</div>
+                    <div>
+                        <div class="d-user-name" id="userName">Loading…</div>
+                        <div class="d-user-role">Administrator</div>
+                    </div>
+                </div>
+                <button class="btn-logout" onclick="logout()"><span class="nav-icon"><i class="ph ph-sign-out"></i></span> &nbsp;Sign Out</button>
+            </div>
+        </aside>
+
+        <!-- ══════════════ MAIN ══════════════ -->
+        <div class="d-main">
+            <!-- Topbar -->
+            <div class="d-topbar" style="display:flex; justify-content:space-between; align-items:center; padding:0.75rem 1.5rem; background:var(--bg-card); border-bottom:1px solid var(--border); width:100%;">
+                <div style="display:flex; align-items:center; gap:1.25rem;">
+                    <button class="mobile-menu-btn" onclick="toggleSidebar()" style="background:none; border:none; font-size:1.5rem; color:var(--text-dark); cursor:pointer;">☰</button>
+                    <div class="d-topbar-brand" style="display:flex; align-items:center; gap:0.75rem;">
+                        <div style="width:45px; height:45px; border-radius:50%; overflow:hidden; background:var(--bg-white); box-shadow:0 1px 3px rgba(0,0,0,0.1); display:flex; align-items:center; justify-content:center;">
+                            <img src="/images/pec-logo.png" alt="PEC" style="width:85%; height:85%; object-fit:contain;" onerror="this.style.display='none'" />
+                        </div>
+                        <div class="d-topbar-brand-text" style="display:flex; flex-direction:column; line-height:1.2; text-align:left;">
+                            <h1 style="margin:0; font-size:1.15rem; font-weight:700; color:var(--primary-adaptive); letter-spacing:-0.01em;">Priyadarshini Engineering College</h1>
+                            <p style="margin:0; font-size:0.75rem; color:var(--text-muted); font-weight:500;">Vaniyambadi, Tirupattur District</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align:right; display:flex; flex-direction:column; align-items:flex-end;">
+                    <div style="display:flex; align-items:center; gap:0.75rem;">
+                        <button id="themeToggle" onclick="toggleTheme()" style="background:var(--accent-light); border:none; width:38px; height:38px; border-radius:50%; color:var(--navy); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s;">
+                            <i id="themeIcon" class="ph ph-moon"></i>
+                        </button>
+                        <h2 id="topbarTitle" style="font-size:1.25rem; font-weight:600; margin:0; color:var(--text-dark);">Dashboard</h2>
+                    </div>
+                    <p id="topbarSub" style="font-size:0.8rem; color:var(--text-muted); margin:0; margin-top:0.2rem;">System overview</p>
+                </div>
+            </div>
+
+            <div class="d-content">
+                <!-- ═══ DASHBOARD ═══ -->
+                <div id="section-dashboard" class="d-section active">
+                    <div class="stats-row" id="statsRow">
+                        <div class="stat-card"><div class="spinner"></div></div>
+                    </div>
+                    <div class="table-panel">
+                        <div class="table-panel-header">
+                            <h3>Recent Seat Assignments</h3>
+                            <button class="btn btn-primary" onclick="showSection('assignments')" style="font-size:0.78rem;padding:0.4rem 0.9rem">+ Assign Seat</button>
+                        </div>
+                        <div id="dashAssignContainer">
+                            <div class="table-wrap">
+                                <table>
+                                    <tbody id="dashAssignBody"><tr><td colspan="6"><div class="spinner"></div></td></tr></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ STUDENTS ═══ -->
+                <div id="section-students" class="d-section">
+                    <div class="form-panel">
+                        <div class="form-panel-header"><h3><i class="ph ph-plus"></i> Add New Student</h3></div>
+                        <div class="form-panel-body">
+                            <div id="studentAlert"></div>
+                            <form id="addStudentForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="sRoll">Register Number</label>
+                                        <input type="text" id="sRoll" placeholder="" style="text-transform:uppercase" required />
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sDept">Department</label>
+                                        <input type="text" id="sDept" placeholder="" required />
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group"><label for="sSem">Semester</label><input type="number" id="sSem" min="1" max="12" required /></div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" id="addStudentBtn">Add Student</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="table-panel">
+                        <div class="table-panel-header" style="flex-wrap: wrap; gap: 1rem;">
+                            <div style="display:flex; align-items:center; gap:1.25rem;">
+                                <h3>All Students</h3>
+                                <div id="studentDeptFilters" style="display:flex; gap:0.5rem; flex-wrap:wrap; border-left:1px solid var(--border); padding-left:1.25rem;">
+                                    <span class="text-muted" style="font-size:0.75rem;">Loading filters...</span>
+                                </div>
+                            </div>
+                            <div style="display:flex; gap:0.6rem;">
+                                <button id="deleteSelectedBtn" class="btn btn-danger" onclick="deleteSelectedDepts()" style="display:none; background:var(--warning); color:white; border:none; padding:0.4rem 0.8rem; font-size:0.8rem;">
+                                    <i class="ph ph-trash"></i> Delete Selected
+                                </button>
+                                <button class="btn btn-danger" onclick="deleteAllStudents()" style="background:var(--danger); color:white; border:none; padding:0.4rem 0.8rem; font-size:0.8rem;">
+                                    <i class="ph ph-trash"></i> Delete All
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Reg. No</th><th>Department</th><th>Semester</th><th>Action</th></tr></thead>
+                                <tbody id="studentsBody"><tr><td colspan="4"><div class="spinner"></div></td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ ROOMS ═══ -->
+                <div id="section-rooms" class="d-section">
+                    <div class="form-panel">
+                        <div class="form-panel-header"><h3><i class="ph ph-plus"></i> Add New Room</h3></div>
+                        <div class="form-panel-body">
+                            <div id="roomAlert"></div>
+                            <form id="addRoomForm">
+                                <div class="form-row">
+                                    <div class="form-group"><label for="rName">Room Name</label><input type="text" id="rName" required /></div>
+                                    <div class="form-group"><label for="rCap">Capacity</label><input type="number" id="rCap" required /></div>
+                                    <div class="form-group"><label for="rFloor">Floor</label><input type="number" id="rFloor" value="1" /></div>
+                                    <div class="form-group"><label for="rBuilding">Building</label><input type="text" id="rBuilding" /></div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" id="addRoomBtn">Add Room</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="table-panel">
+                        <div class="table-panel-header">
+                            <h3>All Rooms</h3>
+                            <button class="btn btn-danger" onclick="deleteAllRooms()" style="background:var(--danger); color:white; border:none; padding:0.4rem 0.8rem; font-size:0.8rem;"><i class="ph ph-trash"></i> Delete All</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Room Name</th><th>Capacity</th><th>Floor</th><th>Building</th><th>Action</th></tr></thead>
+                                <tbody id="roomsBody"><tr><td colspan="5"><div class="spinner"></div></td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ EXAMS ═══ -->
+                <div id="section-exams" class="d-section">
+                    <div class="form-panel">
+                        <div class="form-panel-header" style="justify-content: space-between;">
+                            <h3><i class="ph ph-calendar"></i> Schedule Exam</h3>
+                            <button class="btn btn-outline" onclick="showAutoTimetableModal()"><i class="ph ph-robot"></i> Auto Gen</button>
+                        </div>
+                        <div class="form-panel-body">
+                            <div id="examAlert"></div>
+                            <form id="addExamForm">
+                                <div class="form-row">
+                                    <div class="form-group"><label>Sub Code</label><input type="text" id="eSubcode" required /></div>
+                                    <div class="form-group"><label>Subject</label><input type="text" id="eSubject" required /></div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group"><label>Date</label><input type="date" id="eDate" required /></div>
+                                    <div class="form-group"><label>Dept</label><input type="text" id="eDept" required /></div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group"><label>Start Time</label><input type="time" id="eStart" required /></div>
+                                    <div class="form-group"><label>End Time</label><input type="time" id="eEnd" required /></div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group"><label>Semester</label><input type="number" id="eSem" min="1" max="12" required /></div>
+                                    <div class="form-group">
+                                        <label>Session</label>
+                                        <select id="eSession" required><option value="FN">FN</option><option value="AN">AN</option></select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" id="addExamBtn">Schedule Exam</button>
+                            </form>
+
+                        </div>
+                    </div>
+                    <div class="table-panel">
+                        <div class="table-panel-header">
+                            <h3>All Exams</h3>
+                            <button class="btn btn-danger" onclick="deleteAllExams()" style="background:var(--danger); color:white; border:none; padding:0.4rem 0.8rem; font-size:0.8rem;"><i class="ph ph-trash"></i> Delete All</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Sub Code</th><th>Subject</th><th>Dept</th><th>Sem</th><th>Date</th><th>Session</th><th>Time</th><th>Action</th></tr></thead>
+                                <tbody id="examsBody"><tr><td colspan="8"><div class="spinner"></div></td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ ASSIGNMENTS ═══ -->
+                <div id="section-assignments" class="d-section">
+                    <div class="form-panel">
+                        <div class="form-panel-header"><h3><i class="ph ph-armchair"></i> Quick Assign</h3></div>
+                        <div class="form-panel-body">
+                            <div id="assignAlert"></div>
+                            <form id="addAssignForm">
+                                <div class="form-row">
+                                    <div class="form-group"><label>Student</label><select id="aStudent" required></select></div>
+                                    <div class="form-group"><label>Exam</label><select id="aExam" required></select></div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group"><label>Room</label><select id="aRoom" required></select></div>
+                                    <div class="form-group"><label>Seat</label><input type="number" id="aSeat" required /></div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" id="addAssignBtn">Assign</button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="table-panel">
+                        <div class="table-panel-header">
+                            <h3>All Assignments</h3>
+                            <button class="btn btn-outline" onclick="openPublishModal()"><i class="ph ph-eye"></i> Publish Settings</button>
+                        </div>
+                        <div id="assignmentsContainer" style="padding: 1rem;"><div class="spinner"></div></div>
+                    </div>
+
+                    <!-- Export Controls -->
+                    <div style="margin-top:2rem; background:var(--bg-white); border:1px solid var(--border); border-radius:12px; padding:1.5rem; display:flex; flex-direction:column; gap:1.25rem; align-items:center; box-shadow:var(--shadow-sm);">
+                        <div style="display:flex; gap:1rem; align-items:flex-end; flex-wrap:wrap; justify-content:center; width:100%;">
+                            <div style="display:flex; flex-direction:column; gap:0.4rem;">
+                                <label style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">Room</label>
+                                <select id="exportRoomSelect" style="padding:0.5rem; background:var(--bg-white); border:1px solid var(--border); color:var(--text-body); border-radius:6px; min-width:130px; height:38px;"><option value="All">All Rooms</option></select>
+                            </div>
+                            <div style="display:flex; flex-direction:column; gap:0.4rem;">
+                                <label style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">Label</label>
+                                <select id="rightSignOption" style="padding:0.5rem; background:var(--bg-white); border:1px solid var(--border); color:var(--text-body); border-radius:6px; min-width:130px; height:38px;"><option value="COE">COE</option><option value="HOD">HOD</option><option value="Both">Both</option></select>
+                            </div>
+                            <div style="display:flex; flex-direction:column; gap:0.4rem;">
+                                <label style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">Month/Year</label>
+                                <input type="text" id="examMonthYear" style="padding:0.5rem; background:var(--bg-white); border:1px solid var(--border); color:var(--text-body); border-radius:6px; min-width:160px; height:38px;" value="April/May 2026" />
+                            </div>
+                            <div style="display:flex; flex-direction:column; gap:0.4rem;">
+                                <label style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">Format</label>
+                                <select id="attendanceFormat" style="padding:0.5rem; background:var(--bg-white); border:1px solid var(--border); color:var(--text-body); border-radius:6px; min-width:180px; height:38px;"><option value="Filled">Filled</option><option value="Blank">Blank Codes</option></select>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:1.25rem; align-items:center; flex-wrap:wrap; justify-content:center; width:100%; border-top:1px solid var(--border); padding-top:1.5rem;">
+                            <button class="btn btn-primary" onclick="printAssignments()"><i class="ph ph-printer"></i> Print</button>
+                            <button class="btn" style="background:#dc2626; color:white; border:none;" onclick="exportPDF()"><i class="ph ph-file-pdf"></i> PDF</button>
+                            <button class="btn" style="background:#2563eb; color:white; border:none;" onclick="exportAttendanceSheets()"><i class="ph ph-notepad"></i> Attendance</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ BULK ═══ -->
+                <div id="section-bulk" class="d-section">
+                    <div class="form-panel">
+                        <div class="form-panel-header"><h3><i class="ph ph-upload"></i> Bulk CSV Upload</h3></div>
+                        <div class="form-panel-body">
+                            <div id="bulkAlert"></div>
+                            <div style="background:var(--accent-light); padding:1rem; border-radius:10px; margin-bottom:1.5rem; border:1px solid rgba(var(--primary-rgb), 0.1);">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <div>
+                                        <h4 style="margin:0; font-size:0.95rem; color:var(--primary-adaptive);">CSV Import Guide</h4>
+                                        <p style="margin:4px 0 0 0; font-size:0.75rem; color:var(--text-muted);">Headers: register_number, department, semester</p>
+                                    </div>
+                                    <button class="btn btn-outline" onclick="downloadTemplate()" style="padding:0.4rem 0.8rem; font-size:0.75rem; background:white;">
+                                        <i class="ph ph-download-simple"></i> Download Sample CSV
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row" style="align-items: flex-end; gap: 1rem;">
+                                <div class="form-group" style="flex: 2;">
+                                    <label for="csvFile" style="display:flex; align-items:center; gap:0.5rem;">
+                                        <i class="ph ph-file-csv" style="color:var(--primary-adaptive); font-size:1.1rem;"></i> Select CSV File
+                                    </label>
+                                    <input type="file" id="csvFile" accept=".csv" style="padding:0.5rem; border:1px dashed var(--border); border-radius:8px; background:var(--bg-card); width:100%;" />
+                                </div>
+                                <div class="form-group">
+                                    <button class="btn btn-primary" id="uploadBtn" onclick="uploadCSV()" style="height:42px; min-width:140px; font-weight:700; letter-spacing:0.02em; box-shadow:0 4px 12px rgba(var(--primary-rgb), 0.2);">
+                                        <i class="ph ph-upload-simple"></i> Import
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="uploadResult" style="margin-top:1rem;"></div>
+                        </div>
+                    </div>
+                    <div class="form-panel">
+                        <div class="form-panel-header"><h3><i class="ph ph-lightning"></i> Auto-Generate Assignments</h3></div>
+                        <div class="form-panel-body" id="autoGenerateBody">
+                            <div id="autoAlert"></div>
+                            <div style="background:var(--accent-light); padding:1rem; border-radius:8px; margin-bottom:1rem">
+                                <h4 style="margin:0 0 0.5rem 0; font-size:0.9rem;">1. Select Batches</h4>
+                                <div id="studentBatchList" style="display:flex; flex-wrap:wrap; gap:0.5rem;"><div class="spinner"></div></div>
+                            </div>
+                            <div class="bulk-filter-bar">
+                                <label>Filter by Dept:</label>
+                                <select id="bulkDeptFilter" onchange="filterBulkExams()">
+                                    <option value="All">All Departments</option>
+                                </select>
+                            </div>
+                            <div style="margin-bottom:1rem">
+                                <label><input type="radio" name="assignMode" value="single" checked onchange="toggleAssignMode()"> Single Exam</label> &nbsp;
+                                <label><input type="radio" name="assignMode" value="multi" onchange="toggleAssignMode()"> Mix Exams</label>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group" style="flex:2"><label>Exams</label><div id="examCheckboxList" style="padding:0.5rem; background:var(--bg-white); border:1px solid var(--border); border-radius:10px; display:grid; grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); gap:0.5rem; min-height:80px;"></div></div>
+                                <div class="form-group"><label>Room</label><select id="autoRoom"></select></div>
+                            </div>
+                            <button id="autoBtn" class="btn btn-primary" style="background:var(--gold); border:none; color:var(--navy-dark); font-weight:700" onclick="autoAssign()">Generate Now</button>
+                            <div id="autoResult"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ NOTICES ═══ -->
+                <div id="section-notices" class="d-section">
+                    <div class="form-panel">
+                        <div class="form-panel-header"><h3><i class="ph ph-megaphone"></i> Post Notice</h3></div>
+                        <div class="form-panel-body">
+                            <div id="noticeAlert"></div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Title</label><input type="text" id="noticeTitle" /></div>
+                                <div class="form-group">
+                                    <label>Priority</label>
+                                    <select id="noticePriority"><option value="normal">Normal</option><option value="important">Important</option><option value="urgent">Urgent</option></select>
+                                </div>
+                            </div>
+                            <div class="form-group"><label>Message</label><textarea id="noticeMessage" rows="3"></textarea></div>
+                            <button id="noticeBtn" class="btn btn-primary" onclick="postNotice()">Post</button>
+                        </div>
+                    </div>
+                    <div class="table-panel">
+                        <div class="table-panel-header"><h3>Active Notices</h3></div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Priority</th><th>Title</th><th>Message Content</th><th>Date</th><th>Action</th></tr></thead>
+                                <tbody id="noticesBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ QUERIES ═══ -->
+                <div id="section-queries" class="d-section">
+                    <div class="table-panel">
+                        <div class="table-panel-header"><h3>Student Queries</h3></div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>#</th><th>Name</th><th>Dept</th><th>Email</th><th>Phone</th><th>Query Message</th><th>Status</th><th>Submitted</th><th>Action</th></tr></thead>
+                                <tbody id="queriesBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <footer class="site-footer">
+                © 2026 Priyadarshini Engineering College, Vaniyambadi &nbsp;·&nbsp; All rights reserved &nbsp;·&nbsp;
+                For queries contact the Examination Section &nbsp;|&nbsp; www.priyadarshini.net.in
+            </footer>
+        </div>
+
+    </div>
+
+    <!-- Modals -->
+    <div id="autoTimetableModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:9999; align-items:center; justify-content:center; backdrop-filter:blur(3px);">
+        <div style="background:white; padding:2rem; border-radius:10px; width:480px; max-width:95%;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                <h3 style="margin:0">Auto-Generate Timetable</h3>
+                <button onclick="document.getElementById('autoTimetableModal').style.display='none'" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--text-muted);">&times;</button>
+            </div>
+            <div id="autoTimetableAlert"></div>
+            <div class="form-group"><label>Dept</label><select id="autoDept"><option value="Computer Science">CS</option><option value="Information Technology">IT</option></select></div>
+            <div class="form-group"><label>First Date</label><input type="date" id="autoStartDate" /></div>
+            <div style="display:flex; gap:1rem; margin-top:1.5rem;">
+                <button class="btn btn-outline" onclick="document.getElementById('autoTimetableModal').style.display='none'">Cancel</button>
+                <button class="btn btn-primary" onclick="doAutoGenerateTimetable()">Generate</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="publishModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:9999; align-items:center; justify-content:center;">
+        <div style="background:white; padding:2rem; border-radius:10px; width:480px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                <h3 style="margin:0">Publish Settings</h3>
+                <button onclick="document.getElementById('publishModal').style.display='none'" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--text-muted);">&times;</button>
+            </div>
+            <div id="publishAlert"></div>
+            <div id="publishExamsList" style="max-height:350px; overflow-y:auto; margin:1rem 0; border:1px solid var(--border); border-radius:8px;"></div>
+            <button class="btn btn-primary" onclick="savePublishSettings()">Save</button>
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>
