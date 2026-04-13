@@ -35,6 +35,16 @@ const router = express.Router();
 // Apply admin guard to every route in this file
 router.use(requireAdmin);
 
+// ── Database Migration: Ensure is_published column exists ──
+(async function migrate() {
+    try {
+        await db.query('ALTER TABLE exams ADD COLUMN is_published TINYINT(1) DEFAULT 0');
+        console.log('✅ Added is_published column to exams table');
+    } catch (err) {
+        // Ignore error if column already exists (ER_DUP_FIELDNAME)
+    }
+})();
+
 // ─────────────────────────────────────────────────────────
 //  STATS  —  dashboard summary numbers
 // ─────────────────────────────────────────────────────────
