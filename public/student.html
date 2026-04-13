@@ -126,29 +126,6 @@
                 grid-template-columns: 1fr !important;
             }
 
-            /* Prevent topbar from overflowing */
-            .d-topbar {
-                flex-wrap: wrap !important;
-                gap: 0.5rem !important;
-                padding: 0.6rem 0.75rem !important;
-            }
-
-            /* Scale down college name on mobile */
-            .d-topbar-brand-text h1 {
-                font-size: 0.85rem !important;
-            }
-            .d-topbar-brand-text p {
-                font-size: 0.65rem !important;
-            }
-
-            /* Scale down right-side title */
-            #topbarTitle {
-                font-size: 0.95rem !important;
-            }
-            #topbarSub {
-                font-size: 0.7rem !important;
-            }
-
             /* Make sticky result card not overflow */
             .cgpa-container > div:last-child {
                 position: static !important;
@@ -158,6 +135,47 @@
             #lookupForm {
                 flex-direction: column !important;
                 align-items: stretch !important;
+            }
+        }
+
+        /* ── Topbar mobile fixes ── */
+        @media (max-width: 540px) {
+            /* Keep topbar in a single row — no wrapping */
+            .d-topbar {
+                flex-wrap: nowrap !important;
+                padding: 0.55rem 0.75rem !important;
+                gap: 0.5rem !important;
+                align-items: center !important;
+            }
+
+            /* Shrink college name aggressively */
+            .d-topbar-brand-text h1 {
+                font-size: 0.72rem !important;
+                line-height: 1.2;
+                max-width: 140px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .d-topbar-brand-text p {
+                display: none !important;
+            }
+
+            /* Right side: show title prominently, hide subtitle */
+            #topbarTitle {
+                font-size: 1rem !important;
+                font-weight: 700 !important;
+                color: var(--text-dark) !important;
+                white-space: nowrap;
+            }
+            #topbarSub {
+                display: none !important;
+            }
+
+            /* Shrink logo circle */
+            .d-topbar .d-topbar-brand > div:first-child {
+                width: 34px !important;
+                height: 34px !important;
             }
         }
     </style>

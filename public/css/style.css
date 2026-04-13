@@ -2012,30 +2012,49 @@ body.dark-mode textarea {
     font-size: 0.65rem;
   }
 
+  /* ── Hero banner: expand bottom to fit full stats row ── */
   .hero-banner {
     height: auto;
-    padding-bottom: 110px;
+    min-height: 280px;
+    padding-bottom: 150px; /* increased so 3-stat row never clips */
   }
 
   .hero-bottom-bar {
-    padding: 0.8rem 1rem;
+    padding: 0.75rem 0.75rem 1rem;
+    gap: 0.6rem;
+  }
+
+  /* Stats row wraps into 3 equal columns on mobile */
+  .hero-stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    width: 100%;
   }
 
   .hero-stat {
-    padding: 0 0.8rem;
+    padding: 0.3rem 0.4rem;
+    text-align: center;
   }
 
   .hero-stat span {
-    font-size: 1.1rem;
+    font-size: 1.15rem;
   }
 
   .hero-stat small {
-    font-size: 0.6rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* hide separators — grid handles spacing */
+  .hero-stat-sep {
+    display: none;
   }
 
   .hero-badge {
-    font-size: 0.65rem;
-    padding: 0.2rem 0.8rem;
+    font-size: 0.6rem;
+    padding: 0.2rem 0.75rem;
+    letter-spacing: 0.04em;
   }
 
   .page-wrap {
@@ -2066,17 +2085,29 @@ body.dark-mode textarea {
     display: none;
   }
 
-  .hero-stats-row {
-    gap: 0;
-    flex-wrap: wrap;
-    justify-content: center;
+  /* ── Student dashboard topbar: hide subtitle, shrink title ── */
+  #topbarSub {
+    display: none !important;
   }
-  
-  .hero-stat-sep {
-    display: none;
+
+  #topbarTitle {
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    color: var(--text-dark) !important;
+    white-space: nowrap;
   }
-  
-  .hero-stat {
-    margin-bottom: 0.5rem;
+
+  /* Keep topbar compact and readable */
+  .d-topbar {
+    padding: 0.5rem 0.75rem !important;
+    gap: 0.5rem !important;
   }
+
+  /* Shrink college name in topbar brand on very small screens */
+  .d-topbar-brand-text h1 {
+    font-size: 0.78rem !important;
+    line-height: 1.2;
+  }
+
+  /* Hero stats already handled by 650px breakpoint grid */
 }
