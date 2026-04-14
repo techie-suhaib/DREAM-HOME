@@ -2063,29 +2063,33 @@ body.dark-mode textarea {
     grid-template-columns: 1fr;
   }
 
-  /* Admin Header (Image 2 style) */
+  /* Admin Topbar Stacking Fix */
   .d-topbar {
-    padding: 1.25rem 1rem !important;
+    display: flex !important;
     flex-direction: column !important;
     align-items: flex-start !important;
-    gap: 1rem !important;
-    background: var(--bg-card);
+    padding: 1.25rem 1rem !important;
+    gap: 1.25rem !important;
+    height: auto !important;
   }
 
   .d-topbar-left {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    border-bottom: 1px solid var(--border-light);
-    padding-bottom: 1rem;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    border-bottom: 2px solid var(--border-light) !important;
+    padding-bottom: 1.25rem !important;
+    margin-bottom: 0.25rem;
   }
 
   .d-topbar-right {
-    width: 100%;
-    text-align: left;
-    align-items: flex-start;
-    padding-top: 0.25rem;
+    width: 100% !important;
+    text-align: left !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 
   .topbar-action-row {
