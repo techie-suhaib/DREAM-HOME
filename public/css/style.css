@@ -2085,6 +2085,7 @@ body.dark-mode textarea {
     width: 100%;
     text-align: left;
     align-items: flex-start;
+    padding-top: 0.25rem;
   }
 
   .topbar-action-row {
@@ -2092,33 +2093,43 @@ body.dark-mode textarea {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 1.25rem;
+    gap: 1rem; /* Space between moon and title */
   }
 
   .theme-toggle-btn {
-    width: 52px;
-    height: 52px;
-    background: var(--accent-light);
-    border-radius: 16px;
-    font-size: 1.5rem;
+    width: 48px;
+    height: 48px;
+    background: rgba(30, 64, 175, 0.1);
+    border-radius: 50% !important; /* Perfect circle like student portal */
+    font-size: 1.4rem;
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  body.dark-mode .theme-toggle-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
   }
 
   #topbarTitle {
-    font-size: 1.75rem;
+    font-size: 1.85rem !important; /* Bold, large title like student portal */
     font-weight: 800;
     line-height: 1.1;
     color: var(--text-dark);
-    font-family: var(--font-body);
+    margin: 0;
   }
 
   #topbarSub {
     display: block;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     margin-top: 0.5rem;
     color: var(--text-muted);
     padding-left: 0;
     line-height: 1.4;
+    font-weight: 400;
   }
 
   .mobile-menu-btn {
