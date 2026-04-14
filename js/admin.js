@@ -179,11 +179,11 @@ async function loadDashAssignments() {
             <tbody>
               ${list.map(a => `
                 <tr>
-                  <td><strong style="color:var(--primary-adaptive); font-size:0.88rem;">${a.register_number}</strong></td>
-                  <td>${a.subcode}</td>
-                  <td>${a.subject}</td>
-                  <td>${a.exam_date}</td>
-                  <td><strong>${a.seat_number}</strong></td>
+                  <td data-label="Reg. No"><strong style="color:var(--primary-adaptive); font-size:0.88rem;">${a.register_number}</strong></td>
+                  <td data-label="Sub Code">${a.subcode}</td>
+                  <td data-label="Subject">${a.subject}</td>
+                  <td data-label="Date">${a.exam_date}</td>
+                  <td data-label="Seat"><strong>${a.seat_number}</strong></td>
                 </tr>
               `).join('')}
             </tbody>
@@ -305,10 +305,10 @@ function filterAndRenderStudents() {
 
   tbody.innerHTML = filtered.map(s => `
     <tr>
-      <td><strong style="color:var(--primary-adaptive); font-size:0.9rem;">${s.register_number}</strong></td>
-      <td>${s.department}</td>
-      <td>Semester ${s.semester}</td>
-      <td style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+      <td data-label="Reg. No"><strong style="color:var(--primary-adaptive); font-size:0.9rem;">${s.register_number}</strong></td>
+      <td data-label="Dept">${s.department}</td>
+      <td data-label="Sem">Semester ${s.semester}</td>
+      <td data-label="Actions" style="display:flex;gap:0.4rem;flex-wrap:wrap;">
         <button class="btn-edit-sm" onclick="openEditStudent(${s.id},'${s.register_number}','${s.department.replace(/'/g,"\\'")}',${s.semester})"><i class="ph ph-pencil"></i> Edit</button>
         <button class="btn-danger-sm" onclick="deleteStudent(${s.id},'${s.register_number}')"><i class="ph ph-trash"></i> Remove</button>
       </td>
@@ -422,11 +422,11 @@ async function loadRooms() {
   }
   tbody.innerHTML = data.rooms.map(r => `
     <tr>
-      <td><strong>${r.room_name}</strong></td>
-      <td>${r.capacity} seats</td>
-      <td>Floor ${r.floor}</td>
-      <td>${r.building}</td>
-      <td style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+      <td data-label="Room"><strong>${r.room_name}</strong></td>
+      <td data-label="Cap">${r.capacity} seats</td>
+      <td data-label="Floor">Floor ${r.floor}</td>
+      <td data-label="Building">${r.building}</td>
+      <td data-label="Actions" style="display:flex;gap:0.4rem;flex-wrap:wrap;">
         <button class="btn-edit-sm" onclick="openEditRoom(${r.id},'${r.room_name.replace(/'/g,"\\'")}',${r.capacity},${r.floor},'${r.building.replace(/'/g,"\\'")}')" ><i class="ph ph-pencil"></i> Edit</button>
         <button class="btn-danger-sm" onclick="deleteRoom(${r.id},'${r.room_name.replace(/'/g,"\\'")}')" ><i class="ph ph-trash"></i> Remove</button>
       </td>
@@ -516,14 +516,14 @@ async function loadExams() {
   }
   tbody.innerHTML = data.exams.map(ex => `
     <tr>
-      <td><strong style="color:var(--primary-adaptive); font-size:0.9rem;">${ex.subcode}</strong></td>
-      <td>${ex.subject}</td>
-      <td>${ex.department}</td>
-      <td>Sem ${ex.semester}</td>
-      <td>${ex.exam_date}</td>
-      <td><strong>${ex.session || 'FN'}</strong></td>
-      <td>${ex.start_time} – ${ex.end_time}</td>
-      <td style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+      <td data-label="S.Code"><strong style="color:var(--primary-adaptive); font-size:0.9rem;">${ex.subcode}</strong></td>
+      <td data-label="Subject">${ex.subject}</td>
+      <td data-label="Dept">${ex.department}</td>
+      <td data-label="Sem">Sem ${ex.semester}</td>
+      <td data-label="Date">${ex.exam_date}</td>
+      <td data-label="Sess"><strong>${ex.session || 'FN'}</strong></td>
+      <td data-label="Time">${ex.start_time} – ${ex.end_time}</td>
+      <td data-label="Actions" style="display:flex;gap:0.4rem;flex-wrap:wrap;">
         <button class="btn-edit-sm" onclick="openEditExam(${ex.id},'${ex.subcode}','${ex.subject.replace(/'/g,"\\'")}','${ex.exam_date}','${ex.start_time}','${ex.end_time}','${ex.department.replace(/'/g,"\\'")}',${ex.semester},'${ex.session || 'FN'}')"><i class="ph ph-pencil"></i> Edit</button>
         <button class="btn-danger-sm" onclick="deleteExam(${ex.id},'${ex.subject.replace(/'/g,"\\'")}')" ><i class="ph ph-trash"></i> Remove</button>
       </td>
@@ -711,9 +711,9 @@ async function loadAssignments() {
                     data-session="${a.session && a.session !== 'undefined' ? a.session : 'FN'}"
                     data-room="${a.room_name}"
                     data-subject="${a.subject}">
-                  <td style="padding:0.6rem 1.25rem; color:var(--text-body); border-bottom:1px solid var(--border);"><strong>${a.seat_number}</strong></td>
-                  <td style="padding:0.6rem 1.25rem; border-bottom:1px solid var(--border);"><strong style="color:var(--primary-adaptive); font-size:0.9rem; letter-spacing:0.02em;">${a.register_number}</strong></td>
-                  <td style="padding:0.6rem 1.25rem; border-bottom:1px solid var(--border); text-align:right;"><button class="btn-edit-sm" onclick="openEditAssignment(${a.id})" style="padding:0.3rem 0.6rem;"><i class="ph ph-pencil"></i></button> <button class="btn-danger-sm" onclick="deleteAssignment(${a.id})" style="padding:0.3rem 0.6rem;"><i class="ph ph-trash"></i></button></td>
+                  <td data-label="Seat" style="padding:0.6rem 1.25rem; color:var(--text-body); border-bottom:1px solid var(--border);"><strong>${a.seat_number}</strong></td>
+                  <td data-label="Reg. No" style="padding:0.6rem 1.25rem; border-bottom:1px solid var(--border);"><strong style="color:var(--primary-adaptive); font-size:0.9rem; letter-spacing:0.02em;">${a.register_number}</strong></td>
+                  <td data-label="Actions" style="padding:0.6rem 1.25rem; border-bottom:1px solid var(--border); text-align:right;"><button class="btn-edit-sm" onclick="openEditAssignment(${a.id})" style="padding:0.3rem 0.6rem;"><i class="ph ph-pencil"></i></button> <button class="btn-danger-sm" onclick="deleteAssignment(${a.id})" style="padding:0.3rem 0.6rem;"><i class="ph ph-trash"></i></button></td>
                 </tr>
               `).join('')}
             </tbody>
