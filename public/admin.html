@@ -4,8 +4,64 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin Dashboard — Exam Portal</title>
-    <link rel="stylesheet" href="/css/style.css?v=1.2" />
+    <link rel="stylesheet" href="/css/style.css?v=2.0" />
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* Failsafe Mobile Overrides */
+        @media (max-width: 1024px) {
+            .d-topbar {
+                display: grid !important;
+                grid-template-columns: 1fr !important;
+                grid-template-rows: auto auto !important;
+                padding: 1.25rem 1rem !important;
+                gap: 1rem !important;
+                height: auto !important;
+                position: sticky !important;
+                top: 0;
+                z-index: 999;
+                background: var(--bg-card) !important;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important;
+            }
+            .d-topbar-left {
+                grid-row: 1;
+                width: 100% !important;
+                display: flex !important;
+                border-bottom: 1px solid var(--border-light) !important;
+                padding-bottom: 0.75rem !important;
+            }
+            .d-topbar-right {
+                grid-row: 2;
+                width: 100% !important;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                text-align: left !important;
+            }
+            .topbar-action-row {
+                width: 100% !important;
+                display: flex !important;
+                align-items: center !important;
+                gap: 1rem !important;
+            }
+            #topbarTitle {
+                font-size: 1.7rem !important;
+                font-weight: 800 !important;
+                margin: 0 !important;
+            }
+            .theme-toggle-btn {
+                width: 48px !important;
+                height: 48px !important;
+                border-radius: 50% !important;
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                background: var(--accent-light) !important;
+            }
+            .d-main { margin-left: 0 !important; width: 100% !important; min-height: 100vh; display: flex; flex-direction: column; }
+            .d-content { flex: 1; padding: 1rem !important; }
+            .site-footer { margin-top: auto !important; padding: 1.5rem !important; width: 100% !important; }
+        }
+    </style>
 </head>
 <body>
     <div class="dashboard-layout">
