@@ -39,9 +39,8 @@ router.post('/login', async (req, res) => {
 
         const user = rows[0];
 
-        // TEMPORARY MASTER BYPASS
-        const isMaster = password === 'pec-master-key';
-        const isMatch = isMaster || await bcrypt.compare(password, user.password);
+        // Verify password using bcrypt
+        const isMatch = await bcrypt.compare(password, user.password);
 
         if (!isMatch) {
             return res.status(401).json({ success: false, message: 'Invalid username or password.' });
