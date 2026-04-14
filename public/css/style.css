@@ -5,6 +5,12 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@700&display=swap');
 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 /* ── Design Tokens ── */
 :root {
   --navy: #1a3d6e;
@@ -2002,10 +2008,90 @@ body.dark-mode textarea {
   .header-nav {
     gap: 1.25rem;
   }
-}
+  
+  /* Admin Topbar RE-FIX: Ensure vertical stacking at 1024px */
+  .d-topbar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 1.5rem 1rem !important;
+    gap: 1.25rem !important;
+    height: auto !important;
+    width: 100% !important;
+  }
 
-@media (max-width: 992px) {
-  /* Dashboard sidebar mobile behavior */
+  .d-topbar-left {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0.75rem !important;
+    border-bottom: 2px solid var(--border-light) !important;
+    padding-bottom: 1.25rem !important;
+  }
+
+  .d-topbar-right {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .topbar-action-row {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 1.25rem !important;
+  }
+
+  .theme-toggle-btn {
+    width: 52px !important;
+    height: 52px !important;
+    background: var(--accent-light) !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem !important;
+    flex-shrink: 0;
+  }
+
+  #topbarTitle {
+    font-size: 1.8rem !important;
+    font-weight: 800 !important;
+    color: var(--text-dark) !important;
+    line-height: 1.1 !important;
+    flex: 1;
+  }
+
+  #topbarSub {
+    display: block !important;
+    margin-top: 0.5rem !important;
+    font-size: 0.95rem !important;
+    color: var(--text-muted) !important;
+    padding: 0 !important;
+  }
+
+  .mobile-menu-btn {
+    display: flex !important;
+    margin-right: 0.25rem;
+    font-size: 1.8rem !important;
+  }
+
+  .brand-logo {
+    width: 55px !important;
+    height: 55px !important;
+  }
+
+  .brand-text h1 {
+    font-size: 1.15rem !important;
+    line-height: 1.2 !important;
+  }
+
   .d-sidebar {
     position: fixed;
     left: 0;
@@ -2015,21 +2101,10 @@ body.dark-mode textarea {
     width: 280px !important;
     transform: translateX(-100%);
     transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-    box-shadow: 20px 0 50px rgba(0,0,0,0.1);
   }
 
   .d-sidebar.open {
     transform: translateX(0);
-  }
-
-  .sidebar-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.6);
-    backdrop-filter: blur(4px);
-    z-index: 999;
-    display: none;
-    animation: fadeIn 0.3s ease;
   }
 
   .sidebar-overlay.active {
@@ -2039,14 +2114,6 @@ body.dark-mode textarea {
   .d-main {
     margin-left: 0 !important;
     width: 100% !important;
-  }
-
-  .mobile-menu-btn {
-    display: flex !important;
-  }
-
-  .brand-text h1 {
-    font-size: 1rem !important;
   }
 }
 
@@ -2063,143 +2130,17 @@ body.dark-mode textarea {
     grid-template-columns: 1fr;
   }
 
-  /* Admin Topbar Stacking Fix */
-  .d-topbar {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    padding: 1.25rem 1rem !important;
-    gap: 1.25rem !important;
-    height: auto !important;
-  }
-
-  .d-topbar-left {
-    width: 100% !important;
-    display: flex !important;
-    justify-content: flex-start !important;
-    border-bottom: 2px solid var(--border-light) !important;
-    padding-bottom: 1.25rem !important;
-    margin-bottom: 0.25rem;
-  }
-
-  .d-topbar-right {
-    width: 100% !important;
-    text-align: left !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-
-  .topbar-action-row {
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 1rem; /* Space between moon and title */
-  }
-
-  .theme-toggle-btn {
-    width: 48px;
-    height: 48px;
-    background: rgba(30, 64, 175, 0.1);
-    border-radius: 50% !important; /* Perfect circle like student portal */
-    font-size: 1.4rem;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  body.dark-mode .theme-toggle-btn {
-    background: rgba(255, 255, 255, 0.1);
-    color: #f8fafc;
-  }
-
-  #topbarTitle {
-    font-size: 1.85rem !important; /* Bold, large title like student portal */
-    font-weight: 800;
-    line-height: 1.1;
-    color: var(--text-dark);
-    margin: 0;
-  }
-
-  #topbarSub {
-    display: block;
-    font-size: 0.95rem;
-    margin-top: 0.5rem;
-    color: var(--text-muted);
-    padding-left: 0;
-    line-height: 1.4;
-    font-weight: 400;
-  }
-
-  .mobile-menu-btn {
-    display: flex !important;
-    font-size: 1.75rem;
-    order: -1;
-  }
-
-  .brand-logo {
-    width: 52px;
-    height: 52px;
-  }
-
-  .brand-text h1 {
-    font-size: 1.15rem !important;
-    line-height: 1.25;
-  }
-
-  .brand-text p {
-    font-size: 0.7rem !important;
-  }
-
-  /* Data Table Responsiveness */
-  .table-wrap tr {
-    display: block;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    margin-bottom: 1rem;
-    padding: 0.6rem;
-    box-shadow: var(--shadow-sm);
-  }
-
-  .table-wrap td {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.6rem 0.8rem !important;
-    border: none !important;
-    text-align: right;
-  }
-
-  .table-wrap td::before {
-    content: attr(data-label);
-    font-weight: 700;
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-  }
-
-  .table-wrap thead {
-    display: none;
-  }
+  /* Table Responsiveness */
+  .table-wrap thead { display: none; }
+  .table-wrap tr { display: block; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 1rem; padding: 0.5rem; }
+  .table-wrap td { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0.8rem !important; border-bottom: none !important; text-align: right; }
+  .table-wrap td::before { content: attr(data-label); font-weight: 700; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; }
 }
 
 @media (max-width: 650px) {
-  .site-header {
-      height: auto;
-  }
-  .header-inner {
-    flex-direction: column;
-    height: auto;
-    padding: 0.8rem 1rem;
-    align-items: center;
-    gap: 0.85rem;
-  }
+  .site-header { height: auto; }
+  .header-inner { flex-direction: column; height: auto; padding: 0.8rem 1rem; align-items: center; gap: 0.85rem; }
+  .hero-banner { height: 280px; }
   .header-logo {
       gap: 0.6rem;
   }
@@ -2229,9 +2170,6 @@ body.dark-mode textarea {
       padding: 0.4rem 1rem;
       font-size: 0.75rem;
       margin-left: 0.25rem;
-  }
-  .hero-banner {
-    height: 300px; /* fixed height for better mobile view */
   }
   .hero-overlay {
       background: linear-gradient(to bottom,
@@ -2266,12 +2204,9 @@ body.dark-mode textarea {
 }
 
 @media (max-width: 480px) {
-  .logo-text h1 {
-      font-size: 0.82rem;
-  }
-  .logo-text p {
-    display: none;
-  }
+  .brand-text h1 { font-size: 1rem !important; }
+  .brand-text p { display: none; }
+  #topbarTitle { font-size: 1.6rem !important; }
   .hero-banner {
       height: 260px;
   }
