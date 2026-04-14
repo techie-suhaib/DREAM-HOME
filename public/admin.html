@@ -73,29 +73,30 @@
         <!-- ══════════════ MAIN ══════════════ -->
         <div class="d-main">
             <!-- Topbar -->
-            <div class="d-topbar" style="display:flex; justify-content:space-between; align-items:center; padding:0.75rem 1.5rem; background:var(--bg-card); border-bottom:1px solid var(--border); width:100%;">
-                <div style="display:flex; align-items:center; gap:1.25rem;">
-                    <button class="mobile-menu-btn" onclick="toggleSidebar()" style="background:none; border:none; font-size:1.5rem; color:var(--text-dark); cursor:pointer;">☰</button>
-                    <div class="d-topbar-brand" style="display:flex; align-items:center; gap:0.75rem;">
-                        <div style="width:45px; height:45px; border-radius:50%; overflow:hidden; background:var(--bg-white); box-shadow:0 1px 3px rgba(0,0,0,0.1); display:flex; align-items:center; justify-content:center;">
-                            <img src="/images/pec-logo.png" alt="PEC" style="width:85%; height:85%; object-fit:contain;" onerror="this.style.display='none'" />
+            <header class="d-topbar">
+                <div class="d-topbar-left">
+                    <button class="mobile-menu-btn" onclick="toggleSidebar()"><i class="ph ph-list"></i></button>
+                    <div class="d-topbar-brand">
+                        <div class="brand-logo">
+                            <img src="/images/pec-logo.png" alt="PEC" onerror="this.style.display='none'" />
                         </div>
-                        <div class="d-topbar-brand-text" style="display:flex; flex-direction:column; line-height:1.2; text-align:left;">
-                            <h1 style="margin:0; font-size:1.15rem; font-weight:700; color:var(--primary-adaptive); letter-spacing:-0.01em;">Priyadarshini Engineering College</h1>
-                            <p style="margin:0; font-size:0.75rem; color:var(--text-muted); font-weight:500;">Vaniyambadi, Tirupattur District</p>
+                        <div class="brand-text">
+                            <h1>Priyadarshini Engineering College</h1>
+                            <p>Vaniyambadi, Tirupattur District</p>
                         </div>
                     </div>
                 </div>
-                <div style="text-align:right; display:flex; flex-direction:column; align-items:flex-end;">
-                    <div style="display:flex; align-items:center; gap:0.75rem;">
-                        <button id="themeToggle" onclick="toggleTheme()" style="background:var(--accent-light); border:none; width:38px; height:38px; border-radius:50%; color:var(--navy); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s;">
+                
+                <div class="d-topbar-right">
+                    <div class="topbar-action-row">
+                        <button id="themeToggle" class="theme-toggle-btn" onclick="toggleTheme()">
                             <i id="themeIcon" class="ph ph-moon"></i>
                         </button>
-                        <h2 id="topbarTitle" style="font-size:1.25rem; font-weight:600; margin:0; color:var(--text-dark);">Dashboard</h2>
+                        <h2 id="topbarTitle">Dashboard</h2>
                     </div>
-                    <p id="topbarSub" style="font-size:0.8rem; color:var(--text-muted); margin:0; margin-top:0.2rem;">System overview</p>
+                    <p id="topbarSub">System overview</p>
                 </div>
-            </div>
+            </header>
 
             <div class="d-content">
                 <!-- ═══ DASHBOARD ═══ -->
