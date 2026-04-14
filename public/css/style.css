@@ -2009,102 +2009,88 @@ body.dark-mode textarea {
     gap: 1.25rem;
   }
   
-  /* Admin Topbar: EXACT Match with Student Portal (Image 2) */
+  /* Admin Topbar RE-FIX: Robust Grid Stacking */
   .d-topbar {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    padding: 1.5rem 1.25rem !important;
-    gap: 1.25rem !important;
-    background: var(--bg-card) !important;
-    border-bottom: 1px solid var(--border-light) !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto auto !important;
+    padding: 1.25rem 1rem !important;
+    gap: 1rem !important;
     height: auto !important;
     width: 100% !important;
+    background: var(--bg-card) !important;
   }
 
   .d-topbar-left {
+    grid-row: 1;
     width: 100% !important;
     display: flex !important;
     align-items: center !important;
-    gap: 1rem !important;
-    padding-bottom: 0 !important;
-    border-bottom: none !important;
+    gap: 0.75rem !important;
+    border-bottom: 1px solid var(--border-light) !important;
+    padding-bottom: 0.75rem !important;
   }
 
   .d-topbar-right {
+    grid-row: 2;
     width: 100% !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: flex-start !important;
+    margin: 0 !important;
     padding: 0 !important;
-    margin-top: 0.5rem !important;
   }
 
   .topbar-action-row {
+    width: 100% !important;
     display: flex !important;
+    flex-direction: row !important;
     align-items: center !important;
-    gap: 1.25rem !important;
-    margin-bottom: 0.5rem !important;
+    gap: 1rem !important;
   }
 
   .theme-toggle-btn {
-    width: 58px !important;
-    height: 58px !important;
-    background: rgba(26, 61, 110, 0.06) !important; /* Soft blue background */
+    width: 52px !important;
+    height: 52px !important;
+    background: var(--accent-light) !important;
     border-radius: 50% !important;
-    color: var(--navy) !important;
     display: flex !important;
     align-items: center;
     justify-content: center;
-    font-size: 1.75rem !important;
-    border: none !important;
-    box-shadow: none !important;
-  }
-
-  body.dark-mode .theme-toggle-btn {
-    background: rgba(255, 255, 255, 0.1) !important;
-    color: #f8fafc !important;
+    font-size: 1.6rem !important;
+    flex-shrink: 0;
   }
 
   #topbarTitle {
-    font-size: 1.9rem !important;
-    font-weight: 900 !important;
+    font-size: 1.8rem !important;
+    font-weight: 800 !important;
     color: var(--text-dark) !important;
-    margin: 0 !important;
-    letter-spacing: -0.02em !important;
+    line-height: 1.1 !important;
+    flex: 1;
   }
 
   #topbarSub {
     display: block !important;
-    font-size: 1.05rem !important;
+    margin-top: 0.5rem !important;
+    font-size: 0.95rem !important;
     color: var(--text-muted) !important;
-    margin: 0 !important;
-    line-height: 1.5 !important;
-    font-weight: 400 !important;
+    padding: 0 !important;
   }
 
   .mobile-menu-btn {
     display: flex !important;
-    font-size: 2rem !important;
-    color: var(--text-dark) !important;
-    background: none !important;
-    border: none !important;
-    padding: 0 !important;
-    margin-right: 0.25rem !important;
+    margin-right: 0.25rem;
+    font-size: 1.8rem !important;
   }
 
   .brand-logo {
-    width: 58px !important;
-    height: 58px !important;
-    background: var(--bg-white) !important;
-    padding: 0 !important;
-    border: 1px solid var(--border-light) !important;
+    width: 55px !important;
+    height: 55px !important;
   }
 
   .brand-text h1 {
-    font-size: 1.25rem !important;
-    font-weight: 800 !important;
-    color: var(--navy-dark) !important;
+    font-size: 1.15rem !important;
+    line-height: 1.2 !important;
   }
 
   .d-sidebar {
