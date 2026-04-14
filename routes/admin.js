@@ -102,7 +102,7 @@ router.get('/student-batches', async (req, res) => {
     }
 });
 
-// Add a new student (no login account created — keeps it simple)
+// Add a new student + create login account (username = register_number, password = student5119)
 router.post('/students', async (req, res) => {
     const { register_number, department, semester } = req.body;
 
@@ -110,14 +110,25 @@ router.post('/students', async (req, res) => {
         return res.status(400).json({ success: false, message: 'All fields (register_number, department, semester) are required.' });
     }
 
+    const bcrypt = require('bcryptjs');
+    const reg = register_number.trim().toUpperCase();
+
     try {
         const [result] = await db.query(
             'INSERT INTO students (register_number, department, semester) VALUES (?, ?, ?)',
-            [register_number.trim().toUpperCase(), department.trim(), Number(semester)]
+            [reg, department.trim(), Number(semester)]
         );
+
+        // Also create a login account so the student can access the portal
+        const hash = await bcrypt.hash('student5119', 10);
+        await db.query(
+            `INSERT INTO users (username, password, role) VALUES (?, ?, 'student')
+             ON DUPLICATE KEY UPDATE id=id`,
+            [reg, hash]
+        );
+
         res.status(201).json({ success: true, message: 'Student added.', id: result.insertId });
     } catch (err) {
-        // MySQL error 1062 = Duplicate entry
         if (err.code === 'ER_DUP_ENTRY') {
             return res.status(409).json({ success: false, message: 'Register number already exists.' });
         }
