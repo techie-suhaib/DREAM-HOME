@@ -10,56 +10,61 @@
         /* Failsafe Mobile Overrides */
         @media (max-width: 1024px) {
             .d-topbar {
-                display: grid !important;
-                grid-template-columns: 1fr !important;
-                grid-template-rows: auto auto !important;
-                padding: 1.25rem 1rem !important;
-                gap: 1rem !important;
+                display: block !important;
+                padding: 0 !important;
                 height: auto !important;
                 position: sticky !important;
                 top: 0;
                 z-index: 999;
-                background: var(--bg-card) !important;
-                box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important;
+                background: #1a3d6e !important;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2) !important;
+                border: none !important;
             }
             .d-topbar-left {
-                grid-row: 1;
-                width: 100% !important;
                 display: flex !important;
-                border-bottom: 1px solid var(--border-light) !important;
-                padding-bottom: 0.75rem !important;
+                align-items: center !important;
+                padding: 0.85rem 1rem !important;
+                background: #1a3d6e !important;
+                width: 100% !important;
+                gap: 0.75rem !important;
+                border-bottom: 1px solid rgba(255,255,255,0.1) !important;
             }
+            .brand-text h1 { color: #fff !important; font-size: 1.05rem !important; }
+            .brand-text p { color: rgba(255,255,255,0.7) !important; font-size: 0.65rem !important; }
+            .mobile-menu-btn { display: flex !important; color: #fff !important; font-size: 1.8rem !important; }
             .d-topbar-right {
-                grid-row: 2;
+                display: block !important;
                 width: 100% !important;
-                display: flex !important;
-                flex-direction: column !important;
-                align-items: flex-start !important;
+                padding: 1.25rem 1rem !important;
+                background: var(--bg-card) !important;
                 text-align: left !important;
             }
             .topbar-action-row {
-                width: 100% !important;
                 display: flex !important;
                 align-items: center !important;
-                gap: 1rem !important;
+                gap: 1.25rem !important;
+                margin-bottom: 0.25rem !important;
             }
             #topbarTitle {
-                font-size: 1.7rem !important;
-                font-weight: 800 !important;
+                font-size: 1.85rem !important;
+                font-weight: 850 !important;
                 margin: 0 !important;
+                color: var(--text-dark) !important;
             }
             .theme-toggle-btn {
-                width: 48px !important;
-                height: 48px !important;
+                width: 50px !important;
+                height: 50px !important;
                 border-radius: 50% !important;
                 display: flex !important;
                 align-items: center;
                 justify-content: center;
-                background: var(--accent-light) !important;
+                background: rgba(26, 61, 110, 0.08) !important;
+                color: #1a3d6e !important;
             }
+            body.dark-mode .theme-toggle-btn { background: rgba(255,255,255,0.1) !important; color: #fff !important; }
             .d-main { margin-left: 0 !important; width: 100% !important; min-height: 100vh; display: flex; flex-direction: column; }
-            .d-content { flex: 1; padding: 1rem !important; }
-            .site-footer { margin-top: auto !important; padding: 1.5rem !important; width: 100% !important; }
+            .d-content { flex: 1; padding: 1.25rem !important; width: 100% !important; overflow-x: hidden; }
+            .site-footer { margin-top: auto !important; padding: 1.5rem !important; width: 100% !important; background: #1a3d6e !important; color: white !important; }
         }
     </style>
 </head>
