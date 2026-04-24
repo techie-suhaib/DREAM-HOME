@@ -43,6 +43,13 @@ router.use(requireAdmin);
     } catch (err) {
         // Ignore error if column already exists (ER_DUP_FIELDNAME)
     }
+    try {
+        // Ensure name column is optional or at least has a default to prevent bulk import crashes
+        await db.query('ALTER TABLE students MODIFY COLUMN name VARCHAR(100) NULL');
+        console.log('✅ Updated students table to make name column optional');
+    } catch (err) {
+        console.error('Migration error (students name):', err.message);
+    }
 })();
 
 // ─────────────────────────────────────────────────────────
@@ -70,7 +77,7 @@ router.get('/stats', async (req, res) => {
 router.get('/students', async (req, res) => {
     try {
         const [rows] = await db.query(
-            'SELECT id, register_number, department, semester FROM students ORDER BY register_number'
+            'SELECT id, register_number, name, department, semester FROM students ORDER BY register_number'
         );
         res.json({ success: true, students: rows });
     } catch (err) {
@@ -104,19 +111,20 @@ router.get('/student-batches', async (req, res) => {
 
 // Add a new student + create login account (username = register_number, password = student5119)
 router.post('/students', async (req, res) => {
-    const { register_number, department, semester } = req.body;
+    const { register_number, name, department, semester } = req.body;
 
     if (!register_number || !department || !semester) {
-        return res.status(400).json({ success: false, message: 'All fields (register_number, department, semester) are required.' });
+        return res.status(400).json({ success: false, message: 'Register number, department, and semester are required.' });
     }
 
     const bcrypt = require('bcryptjs');
     const reg = register_number.trim().toUpperCase();
 
     try {
+        const studentName = (name || reg).trim();
         const [result] = await db.query(
-            'INSERT INTO students (register_number, department, semester) VALUES (?, ?, ?)',
-            [reg, department.trim(), Number(semester)]
+            'INSERT INTO students (register_number, name, department, semester) VALUES (?, ?, ?, ?)',
+            [reg, studentName, department.trim(), Number(semester)]
         );
 
         // Also create a login account so the student can access the portal
@@ -138,14 +146,14 @@ router.post('/students', async (req, res) => {
 
 // Update a student
 router.put('/students/:id', async (req, res) => {
-    const { register_number, department, semester } = req.body;
+    const { register_number, name, department, semester } = req.body;
     if (!register_number || !department || !semester) {
         return res.status(400).json({ success: false, message: 'All fields are required.' });
     }
     try {
         await db.query(
-            'UPDATE students SET register_number = ?, department = ?, semester = ? WHERE id = ?',
-            [register_number.trim().toUpperCase(), department.trim(), Number(semester), req.params.id]
+            'UPDATE students SET register_number = ?, name = ?, department = ?, semester = ? WHERE id = ?',
+            [register_number.trim().toUpperCase(), (name || register_number).trim(), department.trim(), Number(semester), req.params.id]
         );
         res.json({ success: true, message: 'Student updated.' });
     } catch (err) {
@@ -524,7 +532,7 @@ router.post('/bulk-import', async (req, res) => {
         const reg = (s.register_number || '').trim().toUpperCase();
         const dept = (s.department || '').trim();
         const sem = Number(s.semester);
-        const name = '';
+        const name = (s.name || reg).trim();
 
         if (!reg || !dept || !sem) {
             skipped++;
@@ -532,10 +540,10 @@ router.post('/bulk-import', async (req, res) => {
         }
 
         try {
-            // Insert into students table (Removing 'name' to match user schema)
+            // Insert into students table
             await db.query(
-                'INSERT INTO students (register_number, department, semester) VALUES (?, ?, ?)',
-                [reg, dept, sem]
+                'INSERT INTO students (register_number, name, department, semester) VALUES (?, ?, ?, ?)',
+                [reg, name, dept, sem]
             );
 
             // Create a login account (username = register_number, password = student5119) if none exists

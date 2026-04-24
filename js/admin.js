@@ -306,10 +306,11 @@ function filterAndRenderStudents() {
   tbody.innerHTML = filtered.map(s => `
     <tr>
       <td data-label="Reg. No"><strong style="color:var(--primary-adaptive); font-size:0.9rem;">${s.register_number}</strong></td>
+      <td data-label="Name">${s.name || '-'}</td>
       <td data-label="Dept">${s.department}</td>
       <td data-label="Sem">Semester ${s.semester}</td>
       <td data-label="Actions" style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-        <button class="btn-edit-sm" onclick="openEditStudent(${s.id},'${s.register_number}','${s.department.replace(/'/g,"\\'")}',${s.semester})"><i class="ph ph-pencil"></i> Edit</button>
+        <button class="btn-edit-sm" onclick="openEditStudent(${s.id},'${s.register_number}','${(s.name || '').replace(/'/g,"\\'")}', '${s.department.replace(/'/g,"\\'")}',${s.semester})"><i class="ph ph-pencil"></i> Edit</button>
         <button class="btn-danger-sm" onclick="deleteStudent(${s.id},'${s.register_number}')"><i class="ph ph-trash"></i> Remove</button>
       </td>
     </tr>
@@ -321,6 +322,7 @@ document.getElementById('addStudentForm').addEventListener('submit', async (e) =
   const btn = document.getElementById('addStudentBtn');
   const body = {
     register_number: document.getElementById('sRoll').value.trim().toUpperCase(),
+    name: document.getElementById('sName').value.trim(),
     department: document.getElementById('sDept').value.trim(),
     semester: document.getElementById('sSem').value
   };
@@ -334,18 +336,22 @@ document.getElementById('addStudentForm').addEventListener('submit', async (e) =
 });
 
 async function deleteStudent(id, name) {
-  if (!confirm(`Delete "${name}"? Their seat assignments will also be removed.`)) return;
+  if (!confirm(`Delete student with Reg No "${name}"? Their seat assignments will also be removed.`)) return;
   const { ok, data } = await api(`/api/admin/students/${id}`, 'DELETE');
   if (!ok) { alert(data.message); return; }
   loadStudents(); loadStats();
 }
 
-function openEditStudent(id, register_number, department, semester) {
+function openEditStudent(id, register_number, name, department, semester) {
   showEditModal('Edit Student', `
     <div class="form-row">
       <div class="form-group">
         <label>Register Number</label>
         <input id="es_reg" class="form-control" value="${register_number}" />
+      </div>
+      <div class="form-group">
+        <label>Student Name</label>
+        <input id="es_name" class="form-control" value="${name}" />
       </div>
       <div class="form-group">
         <label>Department</label>
@@ -361,6 +367,7 @@ function openEditStudent(id, register_number, department, semester) {
   `, async () => {
     const body = {
       register_number: document.getElementById('es_reg').value.trim().toUpperCase(),
+      name: document.getElementById('es_name').value.trim(),
       department: document.getElementById('es_dept').value.trim(),
       semester: document.getElementById('es_sem').value
     };
@@ -898,7 +905,7 @@ async function savePublishSettings() {
 
 // Download a sample CSV template
 function downloadTemplate() {
-  const csv = 'register_number,department,semester\n51192462101,Computer Science,4\n51192462102,Computer Science,4\n51192462201,MBA,3';
+  const csv = 'register_number,name,department,semester\n51192462101,Alice Johnson,Computer Science,4\n51192462102,Bob Smith,Computer Science,4\n51192462201,John Doe,MBA,3';
   const blob = new Blob([csv], { type: 'text/csv' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);

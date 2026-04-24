@@ -232,11 +232,15 @@
                                         <input type="text" id="sRoll" placeholder="" style="text-transform:uppercase" required />
                                     </div>
                                     <div class="form-group">
-                                        <label for="sDept">Department</label>
-                                        <input type="text" id="sDept" placeholder="" required />
+                                        <label for="sName">Student Name</label>
+                                        <input type="text" id="sName" placeholder="Optional" />
                                     </div>
                                 </div>
                                 <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="sDept">Department</label>
+                                        <input type="text" id="sDept" placeholder="" required />
+                                    </div>
                                     <div class="form-group"><label for="sSem">Semester</label><input type="number" id="sSem" min="1" max="12" required /></div>
                                 </div>
                                 <button type="submit" class="btn btn-primary" id="addStudentBtn">Add Student</button>
@@ -262,7 +266,7 @@
                         </div>
                         <div class="table-wrap">
                             <table>
-                                <thead><tr><th>Reg. No</th><th>Department</th><th>Semester</th><th>Action</th></tr></thead>
+                                <thead><tr><th>Reg. No</th><th>Name</th><th>Department</th><th>Semester</th><th>Action</th></tr></thead>
                                 <tbody id="studentsBody"><tr><td colspan="4" data-label="Status"><div class="spinner"></div></td></tr></tbody>
                             </table>
                         </div>
@@ -414,7 +418,7 @@
                                 <div style="display:flex; justify-content:space-between; align-items:center;">
                                     <div>
                                         <h4 style="margin:0; font-size:0.95rem; color:var(--primary-adaptive);">CSV Import Guide</h4>
-                                        <p style="margin:4px 0 0 0; font-size:0.75rem; color:var(--text-muted);">Headers: register_number, department, semester</p>
+                                        <p style="margin:4px 0 0 0; font-size:0.75rem; color:var(--text-muted);">Headers: register_number, name, department, semester</p>
                                     </div>
                                     <button class="btn btn-outline" onclick="downloadTemplate()" style="padding:0.4rem 0.8rem; font-size:0.75rem; background:white;">
                                         <i class="ph ph-download-simple"></i> Download Sample CSV
