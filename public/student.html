@@ -1,8 +1,54 @@
-<!DOCTYPE html><html lang="en"><head>    <meta charset="UTF-8" />    <meta name="viewport" content="width=device-width, initial-scale=1.0" />    <title>Student Dashboard — Exam Portal</title>    <link rel="stylesheet" href="/css/style.css" />  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-</head><body>    <div class="dashboard-layout">        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>        <!-- ══════════════ SIDEBAR ══════════════ -->        <aside class="d-sidebar" id="sidebar">            <div class="d-sidebar-brand">                <div class="d-brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>                <div class="d-brand-text">                    <h2>Exam Portal</h2>                    <p>Student Dashboard</p>                </div>            </div>            <nav class="d-nav">                <div class="d-nav-label">Navigation</div>                <button class="d-nav-item active" onclick="showSection('lookup'); closeSidebar();" id="nav-lookup">                    <span class="nav-icon"><i class="fa-solid fa-magnifying-glass"></i></span> Seat Lookup                </button>                <button class="d-nav-item" onclick="showSection('cgpa'); closeSidebar();" id="nav-cgpa">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard — Exam Portal</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+    <div class="dashboard-layout">
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+        <!-- ══════════════ SIDEBAR ══════════════ -->
+        <aside class="d-sidebar" id="sidebar">
+            <div class="d-sidebar-brand">
+                <div class="d-brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="d-brand-text">
+                    <h2>Exam Portal</h2>
+                    <p>Student Dashboard</p>
+                </div>
+            </div>
+            <nav class="d-nav">
+                <div class="d-nav-label">Navigation</div>
+                <button class="d-nav-item active" onclick="showSection('lookup'); closeSidebar();" id="nav-lookup">
+                    <span class="nav-icon"><i class="fa-solid fa-magnifying-glass"></i></span> Seat Lookup
+                </button>
+                <button class="d-nav-item" onclick="showSection('cgpa'); closeSidebar();" id="nav-cgpa">
                     <span class="nav-icon"><i class="fa-solid fa-calculator"></i></span> CGPA Calculator
                 </button>
-                <div class="d-nav-label">Quick Links</div>                <a href="/" class="d-nav-item" style="text-decoration:none">                    <span class="nav-icon"><i class="fa-solid fa-house"></i></span> Home                </a>            </nav>            <div class="d-sidebar-footer">                <div class="d-user">                    <div class="d-avatar" id="userAvatar">S</div>                    <div>                        <div class="d-user-name" id="userName">Loading…</div>                        <div class="d-user-role">Student</div>                    </div>                </div>                <button class="btn-logout" onclick="logout()"><span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span> &nbsp;Sign Out</button>            </div>               <div class="d-main">
+                <div class="d-nav-label">Quick Links</div>
+                <a href="/" class="d-nav-item" style="text-decoration:none">
+                    <span class="nav-icon"><i class="fa-solid fa-house"></i></span> Home
+                </a>
+            </nav>
+            <div class="d-sidebar-footer">
+                <div class="d-user">
+                    <div class="d-avatar" id="userAvatar">S</div>
+                    <div>
+                        <div class="d-user-name" id="userName">Loading…</div>
+                        <div class="d-user-role">Student</div>
+                    </div>
+                </div>
+                <button class="btn-logout" onclick="logout()">
+                    <span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span> &nbsp;Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- ══════════════ MAIN ══════════════ -->
+        <div class="d-main">
             <!-- Top bar -->
             <header class="d-topbar">
                 <div class="d-topbar-left">
@@ -40,8 +86,7 @@
                             <form id="lookupForm" style="display:flex;gap:0.75rem;align-items:flex-end">
                                 <div class="form-group" style="flex:1;margin:0">
                                     <label for="rollLookup">Register Number</label>
-                                    <input type="text" id="rollLookup" placeholder=""
-                                        style="text-transform:uppercase" />
+                                    <input type="text" id="rollLookup" placeholder="" style="text-transform:uppercase" />
                                 </div>
                                 <button type="submit" class="btn btn-primary" id="lookupBtn">Search</button>
                             </form>
@@ -134,56 +179,45 @@
                         </div>
                     </div>
                 </div>
+            </div>
 
-            </div><!-- /d-content -->
             <footer class="site-footer">
                 © 2026 Priyadarshini Engineering College, Vaniyambadi &nbsp;·&nbsp; All rights reserved &nbsp;·&nbsp;
                 For queries contact the Examination Section &nbsp;|&nbsp; www.priyadarshini.net.in
             </footer>
-        </div><!-- /d-main -->    </div>    
+        </div>
+    </div>
+
     <style>
-        /* ── Mobile Responsive Fixes for Student Portal ── */
+        /* Extra student-specific mobile overrides */
         @media (max-width: 700px) {
-            /* Stack CGPA grid to single column */
             #cgpa-cumulative-wrap,
             #cgpa-semester-wrap {
                 grid-template-columns: 1fr !important;
             }
-
-            /* Prevent topbar from overflowing */
-            .d-topbar {
-                flex-wrap: wrap !important;
-                gap: 0.5rem !important;
-                padding: 0.6rem 0.75rem !important;
-            }
-
-            /* Scale down college name on mobile */
-            .d-topbar-brand-text h1 {
-                font-size: 0.85rem !important;
-            }
-            .d-topbar-brand-text p {
-                font-size: 0.65rem !important;
-            }
-
-            /* Scale down right-side title */
-            #topbarTitle {
-                font-size: 0.95rem !important;
-            }
-            #topbarSub {
-                font-size: 0.7rem !important;
-            }
-
-            /* Make sticky result card not overflow */
             .cgpa-container > div:last-child {
                 position: static !important;
             }
-
-            /* Prevent lookup form from overflowing */
             #lookupForm {
                 flex-direction: column !important;
                 align-items: stretch !important;
             }
+            .d-topbar {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                text-align: center !important;
+            }
+            .d-topbar-left, .d-topbar-right {
+                width: 100% !important;
+                justify-content: center !important;
+                text-align: center !important;
+            }
+            .topbar-action-row {
+                justify-content: center !important;
+            }
         }
     </style>
     <script src="/js/student.js"></script>
-</body></html>
+</body>
+</html>
