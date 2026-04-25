@@ -2042,12 +2042,13 @@ body.dark-mode textarea {
     width: 100% !important;
     padding: 1.25rem 1rem !important;
     background: var(--bg-card) !important; /* Secondary row for focus */
-    text-align: left !important;
+    text-align: center !important;
   }
 
   .topbar-action-row {
     display: flex !important;
     align-items: center !important;
+    justify-content: center !important;
     gap: 1.25rem !important;
     margin-bottom: 0.35rem !important;
   }
@@ -2086,6 +2087,7 @@ body.dark-mode textarea {
     font-size: 0.92rem !important;
     color: var(--text-muted) !important;
     opacity: 0.8 !important;
+    text-align: center !important;
   }
 
   /* Main & Sidebar Fixes */

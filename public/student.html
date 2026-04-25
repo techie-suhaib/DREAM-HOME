@@ -2,29 +2,53 @@
 </head><body>    <div class="dashboard-layout">        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>        <!-- ══════════════ SIDEBAR ══════════════ -->        <aside class="d-sidebar" id="sidebar">            <div class="d-sidebar-brand">                <div class="d-brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>                <div class="d-brand-text">                    <h2>Exam Portal</h2>                    <p>Student Dashboard</p>                </div>            </div>            <nav class="d-nav">                <div class="d-nav-label">Navigation</div>                <button class="d-nav-item active" onclick="showSection('lookup'); closeSidebar();" id="nav-lookup">                    <span class="nav-icon"><i class="fa-solid fa-magnifying-glass"></i></span> Seat Lookup                </button>                <button class="d-nav-item" onclick="showSection('cgpa'); closeSidebar();" id="nav-cgpa">
                     <span class="nav-icon"><i class="fa-solid fa-calculator"></i></span> CGPA Calculator
                 </button>
-                <div class="d-nav-label">Quick Links</div>                <a href="/" class="d-nav-item" style="text-decoration:none">                    <span class="nav-icon"><i class="fa-solid fa-house"></i></span> Home                </a>            </nav>            <div class="d-sidebar-footer">                <div class="d-user">                    <div class="d-avatar" id="userAvatar">S</div>                    <div>                        <div class="d-user-name" id="userName">Loading…</div>                        <div class="d-user-role">Student</div>                    </div>                </div>                <button class="btn-logout" onclick="logout()"><span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span> &nbsp;Sign Out</button>            </div>        </aside>        <!-- ══════════════ MAIN ══════════════ -->        <div class="d-main">            <!-- Top bar -->            <div class="d-topbar" style="display:flex; justify-content:space-between; align-items:center; padding:0.75rem 1.5rem; background:var(--bg-card); border-bottom:1px solid var(--border); width:100%;">
-                <div style="display:flex; align-items:center; gap:1.25rem;">
-                    <button class="mobile-menu-btn" onclick="toggleSidebar()" style="background:none; border:none; font-size:1.5rem; color:var(--text-dark); cursor:pointer;">☰</button>
-                    <div class="d-topbar-brand" style="display:flex; align-items:center; gap:0.75rem;">
-                        <div style="width:45px; height:45px; border-radius:50%; overflow:hidden; background:var(--bg-white); box-shadow:0 1px 3px rgba(0,0,0,0.1); display:flex; align-items:center; justify-content:center;">
-                            <img src="/images/pec-logo.png" alt="PEC" style="width:85%; height:85%; object-fit:contain;" onerror="this.style.display='none'" />
+                <div class="d-nav-label">Quick Links</div>                <a href="/" class="d-nav-item" style="text-decoration:none">                    <span class="nav-icon"><i class="fa-solid fa-house"></i></span> Home                </a>            </nav>            <div class="d-sidebar-footer">                <div class="d-user">                    <div class="d-avatar" id="userAvatar">S</div>                    <div>                        <div class="d-user-name" id="userName">Loading…</div>                        <div class="d-user-role">Student</div>                    </div>                </div>                <button class="btn-logout" onclick="logout()"><span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span> &nbsp;Sign Out</button>            </div>               <div class="d-main">
+            <!-- Top bar -->
+            <header class="d-topbar">
+                <div class="d-topbar-left">
+                    <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+                    <div class="d-topbar-brand">
+                        <div class="brand-logo">
+                            <img src="/images/pec-logo.png" alt="PEC" onerror="this.style.display='none'" />
                         </div>
-                        <div class="d-topbar-brand-text" style="display:flex; flex-direction:column; line-height:1.2; text-align:left;">
-                            <h1 style="margin:0; font-size:1.15rem; font-weight:700; color:var(--primary-adaptive); letter-spacing:-0.01em;">Priyadarshini Engineering College</h1>
-                            <p style="margin:0; font-size:0.75rem; color:var(--text-muted); font-weight:500;">Vaniyambadi, Tirupattur District</p>
+                        <div class="brand-text">
+                            <h1>Priyadarshini Engineering College</h1>
+                            <p>Vaniyambadi, Tirupattur District</p>
                         </div>
                     </div>
                 </div>
-                <div style="text-align:right; display:flex; flex-direction:column; align-items:flex-end;">
-                    <div style="display:flex; align-items:center; gap:0.75rem;">
-                        <button id="themeToggle" onclick="toggleTheme()" style="background:var(--accent-light); border:none; width:38px; height:38px; border-radius:50%; color:var(--navy); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s;">
+                <div class="d-topbar-right">
+                    <div class="topbar-action-row">
+                        <button id="themeToggle" class="theme-toggle-btn" onclick="toggleTheme()">
                             <i id="themeIcon" class="fa-solid fa-moon"></i>
                         </button>
-                        <h2 id="topbarTitle" style="font-size:1.25rem; font-weight:600; margin:0; color:var(--text-dark);">Dashboard</h2>
+                        <h2 id="topbarTitle">Dashboard</h2>
                     </div>
-                    <p id="topbarSub" style="font-size:0.8rem; color:var(--text-muted); margin:0; margin-top:0.2rem;">Welcome back to your portal</p>
+                    <p id="topbarSub">Welcome back to your portal</p>
                 </div>
-            </div>            <div class="d-content">                <!-- ═══ Lookup ═══ -->                <div id="section-lookup" class="d-section active">                    <div class="form-panel" style="max-width:600px">                        <div class="form-panel-header">                            <h3><i class="fa-solid fa-magnifying-glass"></i> Lookup Any Seat</h3>                        </div>                        <div class="form-panel-body">                            <div id="lookupAlert"></div>                            <form id="lookupForm" style="display:flex;gap:0.75rem;align-items:flex-end">                                <div class="form-group" style="flex:1;margin:0">                                    <label for="rollLookup">Register Number</label>                                    <input type="text" id="rollLookup" placeholder=""                                        style="text-transform:uppercase" />                                </div>                                <button type="submit" class="btn btn-primary" id="lookupBtn">Search</button>                            </form>                        </div>                    </div>                    <div id="lookupResult"></div>                </div>
+            </header>
+
+            <div class="d-content">
+                <!-- ═══ Lookup ═══ -->
+                <div id="section-lookup" class="d-section active">
+                    <div class="form-panel" style="max-width:600px">
+                        <div class="form-panel-header">
+                            <h3><i class="fa-solid fa-magnifying-glass"></i> Lookup Any Seat</h3>
+                        </div>
+                        <div class="form-panel-body">
+                            <div id="lookupAlert"></div>
+                            <form id="lookupForm" style="display:flex;gap:0.75rem;align-items:flex-end">
+                                <div class="form-group" style="flex:1;margin:0">
+                                    <label for="rollLookup">Register Number</label>
+                                    <input type="text" id="rollLookup" placeholder=""
+                                        style="text-transform:uppercase" />
+                                </div>
+                                <button type="submit" class="btn btn-primary" id="lookupBtn">Search</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div id="lookupResult"></div>
+                </div>
 
                 <!-- ═══ CGPA Calculator ═══ -->
                 <div id="section-cgpa" class="d-section">
