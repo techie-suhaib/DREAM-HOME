@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://exam-seating-system-vkg1.onrender.com/sitemap.xml
